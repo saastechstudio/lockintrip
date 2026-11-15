@@ -33,7 +33,7 @@ Dans Supabase → Project Settings → Edge Functions → Secrets :
 
 | Secret | Valeur |
 | --- | --- |
-| `STRIPE_SECRET_KEY` | Clé secrète Stripe (`sk_live_…`, ou `sk_test_…` pour tester) |
+| `STRIPE_SECRET_KEY` (ou `stripe`) | Clé secrète Stripe (`sk_live_…`, ou `sk_test_…` pour tester) |
 | `STRIPE_WEBHOOK_SECRET` | Secret de signature du webhook (`whsec_…`, étape suivante) |
 | `SITE_URL` | URL publique du site, ex. `https://lockintrip.com` (retour après paiement) |
 | `RESERVATION_WEBHOOK_URL` | Facultatif : notification de l'équipe à chaque paiement (Zapier, Make, Slack…) |

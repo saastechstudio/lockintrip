@@ -19,7 +19,8 @@ export type OfferId = keyof typeof OFFERS;
 export type SessionId = keyof typeof SESSIONS;
 
 export function stripe(): Stripe | null {
-  const key = Deno.env.get("STRIPE_SECRET_KEY");
+  // Le secret peut s'appeler « STRIPE_SECRET_KEY » ou simplement « stripe ».
+  const key = Deno.env.get("STRIPE_SECRET_KEY") ?? Deno.env.get("stripe");
   if (!key) return null;
   return new Stripe(key, { httpClient: Stripe.createFetchHttpClient(), appInfo: { name: "lockintrip" } });
 }
