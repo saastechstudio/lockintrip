@@ -2,7 +2,25 @@
 
 Site officiel de LOCKIN TRIP — *L'accélérateur d'objectifs de vie.*
 
-Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · composants shadcn/ui (Radix) · Framer Motion · Lucide · React Hook Form + Zod.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Three.js + React Three Fiber · GSAP ScrollTrigger · Lenis · Framer Motion · composants shadcn/ui (Radix) · React Hook Form + Zod.
+
+## Page d'accueil immersive
+
+La page d'accueil (`src/app/(lockin)/`) est une expérience racontée au scroll en 10 chapitres :
+prologue, problème (tunnel), reset, 7 piliers, 10 jours, transformation, épisodes, destinations, prix, décision.
+
+- **Une seule scène WebGL** (`src/components/lockin/world/`) fixe derrière la page : ~5 000 à 11 000 particules
+  qui changent de forme selon le chapitre (planète → tunnel → explosion → 7 formes de piliers → galaxie → globe → soleil).
+  Le scénario de la scène est dans `targets.ts`, les formes dans `shapes.ts`.
+- **Sections collantes en CSS** (`position: sticky`) pilotées par GSAP ScrollTrigger, défilement fluide Lenis.
+- **Textes** : tout est dans `src/content/lockin.ts` (prix, piliers, programme des 10 jours, destinations…).
+- **Témoignages** : la section « épisodes » affiche des profils types tant qu'aucune vidéo n'est fournie.
+  Pour un vrai témoignage, renseigner `video` et `person` dans `lockin.ts` (avec l'accord de la personne).
+- **Son** : nappe d'ambiance générée en Web Audio, uniquement sur clic du bouton « Son ».
+- **Accessibilité** : `prefers-reduced-motion` désactive les scènes collantes, le curseur et les animations continues.
+- Le globe utilise un masque terre/mer généré depuis Natural Earth (domaine public), `world/land-mask.ts`.
+
+Les pages réservation et légales gardent leur propre mise en page (`src/app/(site)/`).
 
 ## Démarrer
 

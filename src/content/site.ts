@@ -1,9 +1,9 @@
 export const site = {
   name: "LOCKIN TRIP",
   shortName: "Lockin Trip",
-  tagline: "L'accélérateur d'objectifs de vie.",
+  tagline: "10 jours pour changer de trajectoire.",
   description:
-    "Une expérience immersive à Phuket réunissant experts, entrepreneurs et personnes ambitieuses dans un environnement conçu pour accélérer les projets qui comptent vraiment.",
+    "Une immersion de 10 jours en Thaïlande, à Bali, au Vietnam ou en Malaisie pour reconstruire ta santé, ta discipline, ton mindset, ton business, tes finances et ta liberté. Un reset de vie.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lockintrip.com",
   locale: "fr_FR",
   email: "contact@lockintrip.com",
@@ -14,13 +14,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/lockintrip",
   },
   nav: [
-    { label: "L'expérience", href: "/#transformation" },
-    { label: "Une journée", href: "/#journee" },
-    { label: "Experts", href: "/#experts" },
-    { label: "L'hôtel", href: "/#hotel" },
-    { label: "Places", href: "/#edition" },
-    { label: "Tarifs", href: "/#tarifs" },
-    { label: "FAQ", href: "/#faq" },
+    { label: "Le reset", href: "/#reset" },
+    { label: "Les 7 piliers", href: "/#piliers" },
+    { label: "L'expérience", href: "/#experience" },
+    { label: "Destinations", href: "/#destinations" },
+    { label: "Prix", href: "/#prix" },
   ],
   legal: [
     { label: "Mentions légales", href: "/mentions-legales" },
