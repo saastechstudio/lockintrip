@@ -7,7 +7,7 @@ import { useChapter } from "../scroll/use-chapter";
 const { transformation: tr } = lockin;
 
 /**
- * Chapitre V : avant / après. Le scroll fait glisser le rideau ; on peut aussi le saisir
+ * Chapitre VIII : avant / après, sur six dimensions de la vie. Le scroll fait glisser le rideau ; on peut aussi le saisir
  * (souris, doigt ou flèches du clavier) pour comparer librement.
  */
 export function Transformation() {
@@ -59,18 +59,24 @@ export function Transformation() {
           data-cursor="drag"
         >
           <div className="lk-compare__panel lk-compare__panel--before">
-            <p className="lk-compare__label">{tr.before.label}</p>
+            <p className="lk-compare__label">Version actuelle</p>
             <ul>
-              {tr.before.items.map((i) => (
-                <li key={i}>{i}</li>
+              {tr.rows.map((r) => (
+                <li key={r.area}>
+                  <span className="lk-compare__area">{r.area}</span>
+                  <span className="lk-compare__text">{r.before}</span>
+                </li>
               ))}
             </ul>
           </div>
           <div className="lk-compare__panel lk-compare__panel--after" aria-hidden={false}>
-            <p className="lk-compare__label lk-metal">{tr.after.label}</p>
+            <p className="lk-compare__label lk-metal">Version LOCKIN</p>
             <ul>
-              {tr.after.items.map((i) => (
-                <li key={i}>{i}</li>
+              {tr.rows.map((r) => (
+                <li key={r.area}>
+                  <span className="lk-compare__area">{r.area}</span>
+                  <span className="lk-compare__text">{r.after}</span>
+                </li>
               ))}
             </ul>
           </div>

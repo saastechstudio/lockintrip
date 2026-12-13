@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Particles } from "./particles";
 import { FlightArcs } from "./flight-arcs";
+import { NetworkArcs } from "./network-arcs";
 import { world } from "./store";
 
 function particleBudget() {
@@ -45,6 +46,7 @@ export default function WorldCanvas() {
     >
       <Particles count={count} />
       <FlightArcs />
+      <NetworkArcs />
     </Canvas>
   );
 }

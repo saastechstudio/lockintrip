@@ -55,8 +55,9 @@ export function Hero() {
           3.2,
         )
         .fromTo(q(".lk-hero__sub"), { autoAlpha: 0, letterSpacing: "0.9em" }, { autoAlpha: 1, letterSpacing: "0.32em", duration: 2 }, 3.9)
-        .fromTo(q(".lk-hero__cta"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 4.4)
-        .fromTo(q(".lk-hero__wave, .lk-hero__hint"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, stagger: 0.2 }, 4.8);
+        .fromTo(q(".lk-hero__insight span"), { autoAlpha: 0, y: 18, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.2, stagger: 0.5 }, 4.3)
+        .fromTo(q(".lk-hero__cta"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 5.2)
+        .fromTo(q(".lk-hero__wave, .lk-hero__hint"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, stagger: 0.2 }, 5.6);
 
       // En quittant le prologue : le titre fonce vers le spectateur et se dissout.
       gsap.to(content.current, {
@@ -81,7 +82,7 @@ export function Hero() {
           <Split text={hero.quote} />
         </p>
 
-        <h1 className="mt-10 md:mt-14">
+        <h1 className="mt-8 md:mt-12">
           <span data-intro className="lk-hero__title lk-metal">
             {hero.title}
           </span>
@@ -90,7 +91,14 @@ export function Hero() {
           </span>
         </h1>
 
-        <div data-intro className="lk-hero__cta mt-12 md:mt-14">
+        <p className="lk-hero__insight mt-8 md:mt-10">
+          <span data-intro>{hero.insight[0]}</span>
+          <span data-intro className="text-white">
+            {hero.insight[1]}
+          </span>
+        </p>
+
+        <div data-intro className="lk-hero__cta mt-9 md:mt-11">
           <MagneticButton href={lockin.bookingHref} size="xl">
             <LockIcon className="h-5 w-5" />
             <span>

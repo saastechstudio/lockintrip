@@ -6,20 +6,20 @@ import { lockin } from "@/content/lockin";
 import { gsap } from "../scroll/gsap";
 import { useChapter } from "../scroll/use-chapter";
 
-const { experience } = lockin;
+const { days } = lockin;
 
-/** Chapitre IV : les 10 jours défilent à l'horizontale, comme une pellicule. */
-export function Experience() {
+/** Chapitre V : les 10 jours défilent à l'horizontale, comme une pellicule. */
+export function Days() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLOListElement>(null);
   const [day, setDay] = useState(0);
   const [slot, setSlot] = useState(0);
 
-  useChapter(root, "experience", (p) => {
-    const x = Math.min(p * experience.days.length, experience.days.length - 0.001);
+  useChapter(root, "days", (p) => {
+    const x = Math.min(p * days.list.length, days.list.length - 0.001);
     setDay(Math.floor(x));
     // La journée type défile à l'intérieur de chaque jour.
-    setSlot(Math.min(Math.floor((x % 1) * experience.day.length), experience.day.length - 1));
+    setSlot(Math.min(Math.floor((x % 1) * days.schedule.length), days.schedule.length - 1));
   });
 
   useEffect(() => {
@@ -40,13 +40,13 @@ export function Experience() {
   }, []);
 
   return (
-    <section ref={root} id="experience" className="lk-experience relative h-[620vh]" aria-labelledby="experience-titre">
+    <section ref={root} id="dix-jours" className="lk-experience relative h-[620vh]" aria-labelledby="jours-titre">
       <div className="lk-sticky flex flex-col justify-center overflow-hidden pt-20 md:pt-16">
         <div className="lk-container flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="lk-eyebrow">{experience.eyebrow}</p>
-            <h2 id="experience-titre" className="lk-display mt-4 text-4xl md:text-6xl">
-              {experience.title}
+            <p className="lk-eyebrow">{days.eyebrow}</p>
+            <h2 id="jours-titre" className="lk-display mt-4 text-4xl md:text-6xl">
+              {days.title}
             </h2>
           </div>
           <div className="lk-daycount" aria-hidden>
@@ -56,7 +56,7 @@ export function Experience() {
         </div>
 
         <ol ref={track} className="lk-days mt-8 md:mt-10">
-          {experience.days.map((d, i) => (
+          {days.list.map((d, i) => (
             <li key={d.n} className={i === day ? "lk-day is-active" : "lk-day"}>
               <div className="lk-day__media">
                 <Image src={d.image} alt="" fill sizes="(max-width: 768px) 80vw, 420px" className="object-cover" />
@@ -71,9 +71,9 @@ export function Experience() {
         </ol>
 
         <div className="lk-container mt-8 md:mt-10">
-          <p className="mb-4 text-sm text-white/50">{experience.intro}</p>
+          <p className="mb-4 text-sm text-white/50">{days.intro}</p>
           <ol className="lk-schedule">
-            {experience.day.map((s, i) => (
+            {days.schedule.map((s, i) => (
               <li key={s.label} className={i === slot ? "is-active" : i < slot ? "is-done" : undefined}>
                 <span className="lk-schedule__time">{s.time}</span>
                 <span className="lk-schedule__label">{s.label}</span>

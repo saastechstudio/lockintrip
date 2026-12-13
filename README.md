@@ -6,17 +6,24 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Three.js + React Thre
 
 ## Page d'accueil immersive
 
-La page d'accueil (`src/app/(lockin)/`) est une expérience racontée au scroll en 10 chapitres :
-prologue, problème (tunnel), reset, 7 piliers, 10 jours, transformation, épisodes, destinations, prix, décision.
+La page d'accueil (`src/app/(lockin)/`) raconte en 11 chapitres l'idée centrale :
+« Tu n'as pas besoin de plus d'informations. Tu as besoin du bon environnement. »
+Prologue, le piège, la révélation, la science de l'environnement, les expériences LOCKIN,
+les 10 jours, le réseau, le mouvement, la transformation, l'offre, la décision.
 
 - **Une seule scène WebGL** (`src/components/lockin/world/`) fixe derrière la page : ~5 000 à 11 000 particules
-  qui changent de forme selon le chapitre (planète → tunnel → explosion → 7 formes de piliers → galaxie → globe → soleil).
-  Le scénario de la scène est dans `targets.ts`, les formes dans `shapes.ts`.
+  qui changent de forme selon le chapitre (planète → tunnel → silence puis explosion → galaxie → 5 formes
+  d'expériences → réseau mondial → soleil → globe avec zoom sur chaque destination).
+  Le scénario de la scène est dans `targets.ts`, les formes dans `shapes.ts`, le réseau dans `network-arcs.tsx`.
 - **Sections collantes en CSS** (`position: sticky`) pilotées par GSAP ScrollTrigger, défilement fluide Lenis.
-- **Textes** : tout est dans `src/content/lockin.ts` (prix, piliers, programme des 10 jours, destinations…).
-- **Témoignages** : la section « épisodes » affiche des profils types tant qu'aucune vidéo n'est fournie.
-  Pour un vrai témoignage, renseigner `video` et `person` dans `lockin.ts` (avec l'accord de la personne).
-- **Son** : nappe d'ambiance générée en Web Audio, uniquement sur clic du bouton « Son ».
+- **Textes** : tout est dans `src/content/lockin.ts` (prix, expériences, programme, profils, destinations…).
+- **Science** (`sections/science.tsx`) : réseau d'influence interactif en canvas et chiffres des études
+  de Christakis & Fowler (NEJM 2007 et 2008, BMJ 2008). Vérifier les chiffres et sources avant toute
+  communication commerciale.
+- **Réseau** : les profils affichés sont des exemples de rôles, pas des membres réels.
+- **Mouvement** : la carte membre se personnalise avec le prénom saisi (rien n'est envoyé ni enregistré).
+- **Son** : nappe d'ambiance générée en Web Audio, uniquement sur clic du bouton « Son » ;
+  elle s'éteint pendant le « silence » de la révélation.
 - **Accessibilité** : `prefers-reduced-motion` désactive les scènes collantes, le curseur et les animations continues.
 - Le globe utilise un masque terre/mer généré depuis Natural Earth (domaine public), `world/land-mask.ts`.
 

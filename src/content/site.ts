@@ -14,11 +14,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/lockintrip",
   },
   nav: [
-    { label: "Le reset", href: "/#reset" },
-    { label: "Les 7 piliers", href: "/#piliers" },
-    { label: "L'expérience", href: "/#experience" },
-    { label: "Destinations", href: "/#destinations" },
-    { label: "Prix", href: "/#prix" },
+    { label: "La révélation", href: "/#revelation" },
+    { label: "Les expériences", href: "/#experiences" },
+    { label: "Les 10 jours", href: "/#dix-jours" },
+    { label: "Le réseau", href: "/#reseau" },
+    { label: "L'offre", href: "/#offre" },
   ],
   legal: [
     { label: "Mentions légales", href: "/mentions-legales" },

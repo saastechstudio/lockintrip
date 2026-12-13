@@ -6,24 +6,25 @@ import { LockinHeader } from "./ui/header";
 import { LockinFooter } from "./ui/footer";
 import { Cursor } from "./ui/cursor";
 import { Hero } from "./sections/hero";
-import { Problem } from "./sections/problem";
-import { Reset } from "./sections/reset";
-import { Pillars } from "./sections/pillars";
-import { Experience } from "./sections/experience";
+import { Trap } from "./sections/trap";
+import { Revelation } from "./sections/revelation";
+import { Science } from "./sections/science";
+import { Experiences } from "./sections/experiences";
+import { Days } from "./sections/days";
+import { Network } from "./sections/network";
+import { Movement } from "./sections/movement";
 import { Transformation } from "./sections/transformation";
-import { Stories } from "./sections/stories";
-import { Destinations } from "./sections/destinations";
-import { Pricing } from "./sections/pricing";
+import { Offer } from "./sections/offer";
 import { FinalCta } from "./sections/final-cta";
 
 // La scène WebGL n'est chargée que dans le navigateur, après le texte : le contenu s'affiche sans l'attendre.
 const WorldCanvas = dynamic(() => import("./world/world-canvas"), { ssr: false });
 
-/** L'expérience LOCKIN TRIP : une scène 3D unique derrière dix chapitres racontés au scroll. */
+/** L'expérience LOCKIN TRIP : une scène 3D unique derrière onze chapitres racontés au scroll. */
 export function LockinExperience() {
   return (
     <div className="lk-root">
-      <a href="#probleme" className="lk-skip">
+      <a href="#piege" className="lk-skip">
         Aller au contenu
       </a>
       <WorldCanvas />
@@ -31,14 +32,15 @@ export function LockinExperience() {
       <LockinHeader />
       <main>
         <Hero />
-        <Problem />
-        <Reset />
-        <Pillars />
-        <Experience />
+        <Trap />
+        <Revelation />
+        <Science />
+        <Experiences />
+        <Days />
+        <Network />
+        <Movement />
         <Transformation />
-        <Stories />
-        <Destinations />
-        <Pricing />
+        <Offer />
         <FinalCta />
       </main>
       <LockinFooter />

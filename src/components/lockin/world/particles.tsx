@@ -4,36 +4,34 @@ import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { lockin } from "@/content/lockin";
-import { galaxy, globe, mulberry32, pillarShapes, scatter, sun, tunnel } from "./shapes";
+import { experienceShapes, galaxy, globe, mulberry32, scatter, sun, tunnel } from "./shapes";
 import { world } from "./store";
 import { damp, globeAngles, sceneTargets, wrapAngle } from "./targets";
 
 const vertex = /* glsl */ `
 uniform float uTime;
-uniform float uScatter, uSun, uTunnel, uGalaxy, uGlobe, uPillarW;
-uniform float uPillar, uExplode, uSqueeze, uSpeed, uDust, uSize, uPixelRatio;
+uniform float uScatter, uSun, uTunnel, uGalaxy, uGlobe, uShapeW;
+uniform float uShape, uExplode, uSqueeze, uTravel, uChaos, uDust, uSize, uPixelRatio;
 uniform mat3 uGlobeRot;
 uniform vec3 uGlobeOffset;
 uniform float uGlobeScale;
-uniform vec3 uPillarOffset;
-uniform float uPillarScale;
+uniform vec3 uShapeOffset;
+uniform float uShapeScale;
 
 attribute vec3 aSun, aTunnel, aGalaxy, aGlobe;
-attribute vec3 aP0, aP1, aP2, aP3, aP4, aP5, aP6;
+attribute vec3 aP0, aP1, aP2, aP3, aP4;
 attribute vec4 aRand;
 
 varying float vAlpha;
 varying float vGold;
 varying float vHeat;
 
-vec3 pillarShape(int i) {
+vec3 shapeAt(int i) {
   if (i == 0) return aP0;
   if (i == 1) return aP1;
   if (i == 2) return aP2;
   if (i == 3) return aP3;
-  if (i == 4) return aP4;
-  if (i == 5) return aP5;
-  return aP6;
+  return aP4;
 }
 
 mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0., -s, 0., 1., 0., s, 0., c); }
@@ -51,12 +49,14 @@ void main() {
 
   // Tunnel : les anneaux foncent vers la caméra, les murs se resserrent.
   vec3 tu = aTunnel;
-  tu.z = mod(tu.z + 30. + t * uSpeed, 35.) - 30.;
+  tu.z = mod(tu.z + 30. + uTravel, 35.) - 30.;
   float squeeze = mix(1., .5, uSqueeze);
   tu.xy *= squeeze * (1. + .05 * sin(tu.z * .5 + t * 1.5));
   // Explosion : tout part vers l'extérieur.
   vec3 dir = normalize(vec3(tu.xy, .35) + (aRand.xyz - .5) * .8);
   tu += dir * uExplode * (5. + aRand.w * 16.);
+  // Chaos : le tunnel tremble, comme un esprit saturé.
+  tu.xy += vec2(sin(t * 23. + phase.x * 9.), cos(t * 19. + phase.y * 7.)) * uChaos * .25;
 
   // Galaxie : rotation différentielle, inclinée.
   vec3 ga = aGalaxy;
@@ -66,21 +66,21 @@ void main() {
   // Globe.
   vec3 gl = uGlobeRot * aGlobe * uGlobeScale + uGlobeOffset;
 
-  // Pilier actif : morph entre deux formes, rotation lente et pulsation.
-  float idx = clamp(uPillar, 0., 6.);
+  // Expérience active : morph entre deux formes, rotation lente et pulsation.
+  float idx = clamp(uShape, 0., 4.);
   int i0 = int(floor(idx));
-  int i1 = min(i0 + 1, 6);
+  int i1 = min(i0 + 1, 4);
   float f = smoothstep(.0, 1., fract(idx));
-  vec3 pi = mix(pillarShape(i0), pillarShape(i1), f);
+  vec3 pi = mix(shapeAt(i0), shapeAt(i1), f);
   float beat = i0 == 0 ? pow(abs(sin(t * 2.4)), 12.) * .07 : .02 * sin(t * 1.7);
   pi = rotY(sin(t * .25) * .6 + t * .12) * pi * (1. + beat);
-  pi = pi * uPillarScale + uPillarOffset;
+  pi = pi * uShapeScale + uShapeOffset;
 
-  float wsum = uScatter + uSun + uTunnel + uGalaxy + uGlobe + uPillarW + 1e-4;
-  vec3 p = (sc * uScatter + su * uSun + tu * uTunnel + ga * uGalaxy + gl * uGlobe + pi * uPillarW) / wsum;
+  float wsum = uScatter + uSun + uTunnel + uGalaxy + uGlobe + uShapeW + 1e-4;
+  vec3 p = (sc * uScatter + su * uSun + tu * uTunnel + ga * uGalaxy + gl * uGlobe + pi * uShapeW) / wsum;
 
   // Pendant une transition, les particules tourbillonnent au lieu de glisser en ligne droite.
-  float dominant = max(max(max(uScatter, uSun), max(uTunnel, uGalaxy)), max(uGlobe, uPillarW)) / wsum;
+  float dominant = max(max(max(uScatter, uSun), max(uTunnel, uGalaxy)), max(uGlobe, uShapeW)) / wsum;
   float morph = (1. - dominant) * 2.;
   p += vec3(sin(p.y * 1.7 + t + phase.x), cos(p.z * 1.3 + t * .8 + phase.y), sin(p.x * 1.5 + t * .6 + phase.z)) * morph * .9;
 
@@ -124,17 +124,18 @@ void main() {
 }
 `;
 
-const pillarColors = lockin.pillars.map((p) => new THREE.Color(p.color));
+const shapeColors = lockin.experiences.items.map((x) => new THREE.Color(x.color));
+const destinations = lockin.final.destinations;
 
 export function Particles({ count }: { count: number }) {
   const material = useRef<THREE.ShaderMaterial>(null);
   const { size } = useThree();
   const anim = useRef({
-    scatter: 1, sun: 0, tunnel: 0, galaxy: 0, globe: 0, pillarW: 0,
-    pillar: 0, explode: 0, squeeze: 0, speed: 2, intensity: 0, tintAmt: 0,
+    scatter: 1, sun: 0, tunnel: 0, galaxy: 0, globe: 0, shapeW: 0,
+    shape: 0, explode: 0, squeeze: 0, speed: 2, travel: 0, chaos: 0, intensity: 0, tintAmt: 0,
     yaw: 0, pitch: 0.35, autoYaw: -1.2,
     gOffset: new THREE.Vector3(0, -1.6, 0), gScale: 1.4,
-    pOffset: new THREE.Vector3(), pScale: 1,
+    sOffset: new THREE.Vector3(), sScale: 1,
     tint: new THREE.Color("#d4af37"),
   });
   const tmp = useMemo(() => ({ euler: new THREE.Euler(0, 0, 0, "XYZ"), m4: new THREE.Matrix4(), color: new THREE.Color() }), []);
@@ -147,7 +148,7 @@ export function Particles({ count }: { count: number }) {
     g.setAttribute("aTunnel", new THREE.BufferAttribute(tunnel(count, rng), 3));
     g.setAttribute("aGalaxy", new THREE.BufferAttribute(galaxy(count, rng), 3));
     g.setAttribute("aGlobe", new THREE.BufferAttribute(globe(count, rng), 3));
-    pillarShapes.forEach((shape, i) => g.setAttribute(`aP${i}`, new THREE.BufferAttribute(shape(count, rng), 3)));
+    experienceShapes.forEach((shape, i) => g.setAttribute(`aP${i}`, new THREE.BufferAttribute(shape(count, rng), 3)));
     const rand = new Float32Array(count * 4);
     for (let i = 0; i < rand.length; i++) rand[i] = rng();
     g.setAttribute("aRand", new THREE.BufferAttribute(rand, 4));
@@ -158,11 +159,11 @@ export function Particles({ count }: { count: number }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uScatter: { value: 1 }, uSun: { value: 0 }, uTunnel: { value: 0 }, uGalaxy: { value: 0 }, uGlobe: { value: 0 }, uPillarW: { value: 0 },
-      uPillar: { value: 0 }, uExplode: { value: 0 }, uSqueeze: { value: 0 }, uSpeed: { value: 2 }, uDust: { value: 0.1 },
+      uScatter: { value: 1 }, uSun: { value: 0 }, uTunnel: { value: 0 }, uGalaxy: { value: 0 }, uGlobe: { value: 0 }, uShapeW: { value: 0 },
+      uShape: { value: 0 }, uExplode: { value: 0 }, uSqueeze: { value: 0 }, uTravel: { value: 0 }, uChaos: { value: 0 }, uDust: { value: 0.1 },
       uSize: { value: 2.2 }, uPixelRatio: { value: 1 },
       uGlobeRot: { value: new THREE.Matrix3() }, uGlobeOffset: { value: new THREE.Vector3() }, uGlobeScale: { value: 1 },
-      uPillarOffset: { value: new THREE.Vector3() }, uPillarScale: { value: 1 },
+      uShapeOffset: { value: new THREE.Vector3() }, uShapeScale: { value: 1 },
       uWhite: { value: new THREE.Color("#f4f1ea") }, uGold: { value: new THREE.Color("#d4af37") },
       uTint: { value: new THREE.Color("#d4af37") }, uTintAmt: { value: 0 }, uIntensity: { value: 0 },
     }),
@@ -175,7 +176,7 @@ export function Particles({ count }: { count: number }) {
     const dt = Math.min(rawDt, 1 / 20);
     const a = anim.current;
     const mobile = size.width < 768;
-    const T = sceneTargets(world.section, world.progress[world.section] ?? 0, world.intro, mobile);
+    const T = sceneTargets(world.section, world.progress[world.section] ?? 0, world.intro, mobile, experienceShapes.length);
     const k = world.reducedMotion ? 12 : 2.4;
 
     a.scatter = damp(a.scatter, T.scatter, k, dt);
@@ -183,24 +184,26 @@ export function Particles({ count }: { count: number }) {
     a.tunnel = damp(a.tunnel, T.tunnel, k * 1.3, dt);
     a.galaxy = damp(a.galaxy, T.galaxy, k, dt);
     a.globe = damp(a.globe, T.globe, k, dt);
-    a.pillarW = damp(a.pillarW, T.pillarW, k, dt);
-    a.pillar = damp(a.pillar, T.pillar, 3.2, dt);
+    a.shapeW = damp(a.shapeW, T.shapeW, k, dt);
+    a.shape = damp(a.shape, T.shape, 3.2, dt);
     a.explode = damp(a.explode, T.explode, 3.5, dt);
     a.squeeze = damp(a.squeeze, T.squeeze, 4, dt);
-    a.speed = damp(a.speed, T.speed, 2, dt);
+    a.speed = damp(a.speed, T.speed, world.section === "revelation" ? 5 : 2, dt);
+    if (!world.reducedMotion) a.travel += a.speed * dt;
+    a.chaos = damp(a.chaos, T.chaos, 3, dt);
     a.intensity = damp(a.intensity, T.intensity, 2, dt);
     a.tintAmt = damp(a.tintAmt, T.tintAmt, 2.5, dt);
     a.gScale = damp(a.gScale, T.globeScale, 2, dt);
     a.gOffset.lerp(T.globeOffset, 1 - Math.exp(-2 * dt));
-    a.pOffset.lerp(T.pillarOffset, 1 - Math.exp(-3 * dt));
-    a.pScale = damp(a.pScale, T.pillarScale, 3, dt);
+    a.sOffset.lerp(T.shapeOffset, 1 - Math.exp(-3 * dt));
+    a.sScale = damp(a.sScale, T.shapeScale, 3, dt);
 
-    const tint = T.pillarTint !== undefined ? pillarColors[T.pillarTint] : tmp.color.set(T.tint);
+    const tint = T.shapeTint !== undefined ? shapeColors[T.shapeTint] : tmp.color.set(T.tint);
     a.tint.lerp(tint, 1 - Math.exp(-3 * dt));
 
     // Globe : rotation automatique, puis cap sur la destination active.
-    if (world.section === "destinations") {
-      const dest = lockin.destinations.items[world.destination];
+    if (T.globeFacing) {
+      const dest = destinations[world.destination];
       const { yaw, pitch } = globeAngles(dest.lat, dest.lon);
       a.yaw = damp(a.yaw, a.yaw + wrapAngle(yaw - a.yaw), 2.2, dt);
       a.pitch = damp(a.pitch, pitch, 2.2, dt);
@@ -220,19 +223,20 @@ export function Particles({ count }: { count: number }) {
     u.uTunnel.value = a.tunnel;
     u.uGalaxy.value = a.galaxy;
     u.uGlobe.value = a.globe;
-    u.uPillarW.value = a.pillarW;
-    u.uPillar.value = a.pillar;
+    u.uShapeW.value = a.shapeW;
+    u.uShape.value = a.shape;
     u.uExplode.value = a.explode;
     u.uSqueeze.value = a.squeeze;
-    u.uSpeed.value = a.speed;
+    u.uTravel.value = a.travel;
+    u.uChaos.value = a.chaos;
     u.uIntensity.value = a.intensity;
     u.uTintAmt.value = a.tintAmt;
     u.uTint.value.copy(a.tint);
     u.uGlobeRot.value.setFromMatrix4(tmp.m4);
     u.uGlobeOffset.value.copy(a.gOffset);
     u.uGlobeScale.value = a.gScale;
-    u.uPillarOffset.value.copy(a.pOffset);
-    u.uPillarScale.value = a.pScale;
+    u.uShapeOffset.value.copy(a.sOffset);
+    u.uShapeScale.value = a.sScale;
     u.uPixelRatio.value = state.gl.getPixelRatio();
     u.uSize.value = mobile ? 2.6 : 2.2;
 
@@ -241,7 +245,7 @@ export function Particles({ count }: { count: number }) {
 
     // Parallaxe caméra au pointeur.
     const cam = state.camera;
-    const amp = world.section === "problem" ? 0.6 : 0.3;
+    const amp = world.section === "trap" ? 0.6 : 0.3;
     cam.position.x = damp(cam.position.x, world.pointer.x * amp, 2, dt);
     cam.position.y = damp(cam.position.y, world.pointer.y * amp * 0.6, 2, dt);
     cam.lookAt(0, 0, 0);

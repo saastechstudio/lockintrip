@@ -6,7 +6,7 @@ import { LockinExperience } from "@/components/lockin/experience";
 
 const title = `${site.name} — 10 jours pour changer de trajectoire`;
 const description =
-  "Une immersion de 10 jours en Thaïlande, à Bali, au Vietnam ou en Malaisie pour reconstruire ta santé, ta discipline, ton mindset, ton business, tes finances et ta liberté. Pas un voyage. Un reset de vie.";
+  "Tu n'as pas besoin de plus d'informations. Tu as besoin du bon environnement. 10 jours d'immersion en Thaïlande, au Vietnam, à Bali ou en Malaisie avec une communauté de personnes ambitieuses : mental, santé, discipline, business, finance, liberté.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

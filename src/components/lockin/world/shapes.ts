@@ -104,8 +104,11 @@ function landCells() {
   return isLand;
 }
 
-/** Globe : uniquement les terres émergées, réparties en spirale de Fibonacci. */
-export function globe(n: number, r: Rng, radius = 1.7) {
+let landCache: Float32Array | null = null;
+
+/** Points (lat, lon) répartis en spirale de Fibonacci sur les terres émergées. */
+export function landLatLon() {
+  if (landCache) return landCache;
   const isLand = landCells();
   const pts: number[] = [];
   const samples = 26000;
@@ -113,20 +116,27 @@ export function globe(n: number, r: Rng, radius = 1.7) {
   for (let i = 0; i < samples; i++) {
     const y = 1 - (i / (samples - 1)) * 2;
     const lat = (Math.asin(y) * 180) / Math.PI;
-    const lon = ((((i * golden) % TAU) / TAU) * 360) - 180;
+    const lon = (((i * golden) % TAU) / TAU) * 360 - 180;
     const gx = Math.min(LAND_W - 1, Math.floor(((lon + 180) / 360) * LAND_W));
     const gy = Math.min(LAND_H - 1, Math.floor(((90 - lat) / 180) * LAND_H));
     if (isLand(gx, gy)) pts.push(lat, lon);
   }
+  landCache = new Float32Array(pts);
+  return landCache;
+}
+
+export const GLOBE_RADIUS = 1.7;
+
+/** Globe : uniquement les terres émergées, plus un halo d'atmosphère. */
+export function globe(n: number, r: Rng, radius = GLOBE_RADIUS) {
+  const pts = landLatLon();
   const out = new Float32Array(n * 3);
   const land = pts.length / 2;
   for (let i = 0; i < n; i++) {
     if (i < n * 0.82) {
       const k = i % land;
-      const [x, y, z] = latLonToVec3(pts[k * 2] + gauss(r) * 0.4, pts[k * 2 + 1] + gauss(r) * 0.4, radius);
-      out.set([x, y, z], i * 3);
+      out.set(latLonToVec3(pts[k * 2] + gauss(r) * 0.4, pts[k * 2 + 1] + gauss(r) * 0.4, radius), i * 3);
     } else {
-      // Atmosphère : un halo diffus autour de la planète.
       const u = r() * 2 - 1;
       const t = r() * TAU;
       const s = Math.sqrt(1 - u * u);
@@ -137,7 +147,7 @@ export function globe(n: number, r: Rng, radius = 1.7) {
   return out;
 }
 
-/* ───────────── Les 7 piliers ───────────── */
+/* ───────────── Les 5 expériences ───────────── */
 
 /** Santé : un cœur en volume. */
 function heart(n: number, r: Rng) {
@@ -149,23 +159,6 @@ function heart(n: number, r: Rng) {
     const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
     const k = 0.085 * fill;
     out.set([x * k, y * k + 0.25, gauss(r) * 0.45 * fill], i * 3);
-  }
-  return out;
-}
-
-/** Mindset : un nœud torique, la pensée qui boucle et se dénoue. */
-function torusKnot(n: number, r: Rng) {
-  const out = new Float32Array(n * 3);
-  const p = 2;
-  const q = 3;
-  for (let i = 0; i < n; i++) {
-    const t = r() * TAU;
-    const rad = 1 + 0.45 * Math.cos(q * t);
-    const cx = rad * Math.cos(p * t);
-    const cy = rad * Math.sin(p * t);
-    const cz = 0.45 * Math.sin(q * t);
-    const j = 0.16;
-    out.set([cx * 1.25 + gauss(r) * j, cy * 1.25 + gauss(r) * j, cz * 1.25 + gauss(r) * j], i * 3);
   }
   return out;
 }
@@ -223,20 +216,6 @@ function skyline(n: number, r: Rng) {
   return out;
 }
 
-/** Finance : la spirale d'or. Les intérêts composés. */
-function goldenSpiral(n: number, r: Rng) {
-  const out = new Float32Array(n * 3);
-  const phi = (1 + Math.sqrt(5)) / 2;
-  const b = Math.log(phi) / (Math.PI / 2);
-  for (let i = 0; i < n; i++) {
-    const t = Math.pow(r(), 0.7) * TAU * 2.2;
-    const rad = 0.06 * Math.exp(b * t);
-    const spread = 0.04 + rad * 0.06;
-    out.set([Math.cos(t) * rad - 0.6 + gauss(r) * spread, Math.sin(t) * rad + 0.2 + gauss(r) * spread, (t / (TAU * 2.2) - 0.5) * 0.8 + gauss(r) * spread], i * 3);
-  }
-  return out;
-}
-
 /** Liberté : un horizon ouvert, deux grandes ailes de lumière. */
 function wings(n: number, r: Rng) {
   const out = new Float32Array(n * 3);
@@ -252,4 +231,5 @@ function wings(n: number, r: Rng) {
   return out;
 }
 
-export const pillarShapes = [heart, torusKnot, lattice, gyroscope, skyline, goldenSpiral, wings];
+/** Health : cœur · Focus : réseau cubique · Business : skyline · Freedom : ailes · Elite : gyroscope 360°. */
+export const experienceShapes = [heart, lattice, skyline, wings, gyroscope];

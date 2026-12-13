@@ -8,15 +8,16 @@ import { SoundToggle } from "./sound-toggle";
 
 const chapters: Record<string, string> = {
   hero: "00 · Prologue",
-  problem: "01 · Le problème",
-  reset: "02 · Le reset",
-  pillars: "03 · Les 7 piliers",
-  experience: "04 · L'expérience",
-  transformation: "05 · Transformation",
-  stories: "06 · Les épisodes",
-  destinations: "07 · Destinations",
-  pricing: "08 · L'investissement",
-  final: "09 · La décision",
+  trap: "01 · Le piège",
+  revelation: "02 · La révélation",
+  science: "03 · La science",
+  experiences: "04 · Les expériences",
+  days: "05 · Les 10 jours",
+  network: "06 · Le réseau",
+  movement: "07 · Le mouvement",
+  transformation: "08 · Transformation",
+  offer: "09 · L'offre",
+  final: "10 · La décision",
 };
 
 export function LockinHeader() {

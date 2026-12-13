@@ -12,189 +12,227 @@ export const lockin = {
     quote: "Dans 10 ans, ta vie sera le résultat des décisions que tu prends aujourd'hui.",
     title: "LOCKIN TRIP",
     subtitle: "10 jours pour changer de trajectoire",
+    insight: ["Les gens pensent qu'ils manquent de motivation.", "En réalité, ils manquent d'environnement."],
     cta: "Je me LOCK IN",
     scrollHint: "Fais défiler. Ta vie actuelle t'attend.",
   },
 
-  problem: {
-    eyebrow: "Chapitre I · Le problème",
-    title: "Tu connais déjà ce tunnel.",
+  trap: {
+    eyebrow: "Chapitre I · Le piège",
+    title: "Tu sais déjà quoi faire.",
+    lead: "Alors pourquoi tu ne le fais pas ?",
     walls: [
-      { word: "Routine", line: "Les mêmes journées. En boucle. Depuis des années." },
-      { word: "Stress", line: "Toujours en retard sur une vie que tu n'as pas choisie." },
-      { word: "Fatigue", line: "Épuisé avant même d'avoir commencé." },
-      { word: "Aucune direction", line: "Tu avances vite. Mais vers où ?" },
-      { word: "Ton téléphone", line: "Tu le déverrouilles avant même d'ouvrir les yeux." },
+      { word: "Procrastination", line: "« Je commence lundi. » Ça fait trois ans." },
+      { word: "Routine", line: "Les mêmes journées. En boucle." },
+      { word: "Distractions", line: "Une notification de plus. Ton cerveau ne finit plus rien." },
+      { word: "Zéro focus", line: "Occupé toute la journée. Rien d'important n'avance." },
+      { word: "Hygiène de vie", line: "Mal dormir. Mal manger. Se demander pourquoi on est fatigué." },
+      { word: "Solitude", line: "Personne autour de toi ne vise plus haut. Alors toi non plus." },
     ],
-    outro: "Plus tu avances, plus les murs se rapprochent.",
+    notifications: [
+      "47 mails non lus",
+      "Réunion dans 5 min",
+      "Ton écran : 6 h 12 aujourd'hui",
+      "« On sort ce soir ? »",
+      "Nouvelle story",
+      "Prélèvement effectué",
+      "Rappel : salle de sport",
+      "12 messages dans « Famille »",
+      "Offre flash -70 %",
+      "Tu as été mentionné",
+    ],
+    outro: "Et tu reviens toujours à tes anciennes habitudes.",
   },
 
-  reset: {
-    eyebrow: "Chapitre II · Le reset",
-    line: "Et si tu disparaissais 10 jours pour reconstruire les 10 prochaines années ?",
-    sub: "Pas un voyage. Pas un séminaire. Un reset de vie.",
+  revelation: {
+    eyebrow: "Chapitre II · La révélation",
+    giant: "Le problème n'est pas toi",
+    lines: ["Le problème, c'est ton environnement.", "Les habitudes sont contagieuses.", "L'ambition aussi."],
   },
 
-  pillars: [
-    {
-      id: "sante",
-      name: "Santé",
-      tagline: "Ton corps est ton premier capital.",
-      text: "Sommeil, nutrition, énergie. Tu réapprends à fonctionner à pleine puissance — et tu repars avec un protocole que tu peux tenir.",
-      gains: ["Protocole sommeil & énergie", "Nutrition simple et durable", "Bilan de départ et d'arrivée"],
-      color: "#9fe3c4",
-    },
-    {
-      id: "mindset",
-      name: "Mindset",
-      tagline: "Tout commence entre tes deux oreilles.",
-      text: "Croyances limitantes, peur de l'échec, syndrome de l'imposteur. Tu les nommes, tu les démontes, tu les remplaces.",
-      gains: ["Ateliers identité & vision", "Journaling guidé chaque matin", "Coaching en petit groupe"],
-      color: "#b7a6ff",
-    },
-    {
-      id: "discipline",
-      name: "Discipline",
-      tagline: "La motivation part. Le système reste.",
-      text: "Routines, habitudes, environnement. Tu construis un système qui te fait avancer même les jours sans envie.",
-      gains: ["Routine matinale verrouillée", "Système d'habitudes sur 90 jours", "Engagements tenus en public"],
-      color: "#ffffff",
-    },
-    {
-      id: "sport",
-      name: "Sport",
-      tagline: "Chaque matin, tu bats la version d'hier.",
-      text: "Entraînements au lever du soleil, défis physiques, dépassement. Le corps ouvre la voie, l'esprit suit.",
-      gains: ["Séance chaque matin", "Défis physiques progressifs", "Programme à poursuivre chez toi"],
-      color: "#ff8a4c",
-    },
-    {
-      id: "business",
-      name: "Business",
-      tagline: "Une idée sans exécution reste un rêve.",
-      text: "Offre, acquisition, vente. Tu travailles sur ton vrai projet avec des entrepreneurs qui l'ont déjà fait.",
-      gains: ["Masterclass entrepreneurs", "Plan d'action à 90 jours", "Mastermind sur ton projet"],
-      color: "#d4af37",
-    },
-    {
-      id: "finance",
-      name: "Finance",
-      tagline: "L'argent amplifie qui tu es.",
-      text: "Budget, investissement, revenus multiples. Tu comprends enfin comment l'argent travaille — et tu le fais travailler pour toi.",
-      gains: ["Audit de tes finances", "Bases de l'investissement", "Stratégie de revenus"],
-      color: "#f3d27a",
-    },
-    {
-      id: "liberte",
-      name: "Liberté",
-      tagline: "Le but n'a jamais été l'argent.",
-      text: "Temps, lieu, choix. Tu définis la vie que tu veux vraiment — et le chemin précis pour la construire.",
-      gains: ["Vision de vie à 10 ans", "Plan de liberté géographique", "Communauté à vie"],
-      color: "#8fd3ff",
-    },
-  ],
+  science: {
+    eyebrow: "Chapitre III · La science de l'environnement",
+    title: "Ton entourage décide plus que ta motivation.",
+    intro:
+      "Les chercheurs Nicholas Christakis et James Fowler ont suivi plus de 12 000 personnes pendant 32 ans. Leur conclusion : nos comportements se propagent dans nos réseaux, jusqu'à trois degrés de séparation — les amis des amis de nos amis.",
+    vizHint: "Touche une personne du réseau pour voir son influence se propager.",
+    modes: { drag: "Un entourage qui freine", lift: "Un entourage qui pousse" },
+    stats: [
+      { value: 57, prefix: "+", suffix: " %", text: "de risque de devenir obèse quand un ami proche le devient.", source: "New England Journal of Medicine, 2007" },
+      { value: 67, prefix: "−", suffix: " %", text: "de probabilité de fumer quand ton conjoint arrête.", source: "New England Journal of Medicine, 2008" },
+      { value: 25, prefix: "+", suffix: " %", text: "de probabilité d'être heureux quand un ami proche qui vit près de toi le devient.", source: "British Medical Journal, 2008" },
+    ],
+    quote: "Tu deviens la moyenne des cinq personnes avec qui tu passes le plus de temps.",
+    quoteAuthor: "Jim Rohn",
+  },
 
-  experience: {
-    eyebrow: "Chapitre IV · L'expérience",
-    title: "10 jours. Chaque minute compte.",
+  experiences: {
+    eyebrow: "Chapitre IV · Les expériences LOCKIN",
+    pillars: ["Mental", "Santé", "Discipline", "Productivité", "Business", "Finance", "Liberté"],
+    items: [
+      {
+        id: "health",
+        name: "Health",
+        tagline: "Transformation physique.",
+        text: "Ton corps est ton premier capital. Tu réapprends à fonctionner à pleine puissance — et tu repars avec un protocole que tu peux tenir.",
+        gains: ["Sommeil", "Nutrition", "Sport", "Énergie"],
+        color: "#9fe3c4",
+      },
+      {
+        id: "focus",
+        name: "Focus",
+        tagline: "Élimination des distractions.",
+        text: "Téléphone sous scellé, environnement sans bruit. Tu retrouves ce que tu avais perdu : la capacité de travailler profondément.",
+        gains: ["Concentration", "Discipline", "Deep work"],
+        color: "#ffffff",
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "Création et croissance.",
+        text: "Ton vrai projet, sur la table, avec des entrepreneurs qui l'ont déjà fait. Tu repars avec une stratégie — et la pression saine du groupe pour l'exécuter.",
+        gains: ["Stratégie", "Exécution", "Réseau"],
+        color: "#d4af37",
+      },
+      {
+        id: "freedom",
+        name: "Freedom",
+        tagline: "Construction de liberté.",
+        text: "Budget, investissement, revenus. Tu comprends comment l'argent travaille — et tu construis ce qui te rendra libre de ton temps et de ton lieu.",
+        gains: ["Finance", "Investissement", "Patrimoine"],
+        color: "#8fd3ff",
+      },
+      {
+        id: "elite",
+        name: "Elite",
+        tagline: "Transformation 360°.",
+        text: "Les quatre univers réunis, en petit groupe, avec un suivi individuel. L'expérience ultime pour celles et ceux qui veulent tout reconstruire.",
+        gains: ["Health", "Focus", "Business", "Freedom", "Suivi individuel"],
+        color: "#f3d27a",
+      },
+    ],
+  },
+
+  days: {
+    eyebrow: "Chapitre V · Les 10 jours",
+    title: "Tu ne lis pas le programme. Tu le vis.",
     intro: "Une journée type commence avant le soleil et se termine quand tu as tenu ta parole.",
-    day: [
+    schedule: [
       { time: "05:30", label: "Réveil" },
       { time: "06:00", label: "Sport" },
-      { time: "08:30", label: "Coaching" },
-      { time: "11:00", label: "Business" },
-      { time: "17:00", label: "Défi" },
-      { time: "20:00", label: "Mastermind" },
+      { time: "07:30", label: "Nutrition" },
+      { time: "09:00", label: "Masterclass" },
+      { time: "15:00", label: "Défi" },
+      { time: "18:00", label: "Coaching" },
+      { time: "20:00", label: "Networking" },
     ],
-    days: [
+    list: [
       { n: 1, image: "/images/phuket/nai-harn-silhouettes.jpg", title: "Déconnexion", text: "Téléphone sous scellé. Bilan de départ. Tu poses ton point zéro." },
-      { n: 2, image: "/images/phuket/promthep.jpg", title: "Vérité", text: "Où en est vraiment ta vie ? Santé, argent, relations : sans filtre." },
-      { n: 3, image: "/images/phuket/phang-nga-rocher.jpg", title: "Vision", text: "Tu dessines la version de toi dans 10 ans. Précisément." },
-      { n: 4, image: "/images/activites/fitness.jpg", title: "Corps", text: "Le premier vrai défi physique. Tu découvres où sont tes limites." },
-      { n: 5, image: "/images/hotel/salle-masterclass.jpg", title: "Business", text: "Masterclass, offre, acquisition. Ton projet passe sur la table." },
-      { n: 6, image: "/images/phuket/rawai-bateaux.jpg", title: "Argent", text: "Finances personnelles, investissement, revenus. Tu reprends le contrôle." },
-      { n: 7, image: "/images/phuket/phang-nga-james-bond.jpg", title: "Le mur", text: "Le jour le plus dur. Celui que tu raconteras dans 10 ans." },
-      { n: 8, image: "/images/hotel/piscine-jardin.jpg", title: "Mastermind", text: "Le groupe passe ton plan au crible. Tu l'affûtes." },
-      { n: 9, image: "/images/phuket/nai-harn-coucher.jpg", title: "Engagement", text: "Tu signes ton contrat avec toi-même. Devant tout le monde." },
-      { n: 10, image: "/images/activites/catamaran.jpg", title: "Renaissance", text: "Tu repars avec un plan, un système et une tribu." },
+      { n: 2, image: "/images/activites/fitness.jpg", title: "Corps", text: "Sport à l'aube, nutrition, sommeil : ton énergie devient une priorité." },
+      { n: 3, image: "/images/phuket/promthep.jpg", title: "Vérité", text: "Où en est vraiment ta vie ? Santé, argent, entourage : sans filtre." },
+      { n: 4, image: "/images/hotel/salle-masterclass.jpg", title: "Masterclass", text: "Des entrepreneurs qui l'ont fait. Pas de théorie : leurs méthodes." },
+      { n: 5, image: "/images/phuket/phang-nga-james-bond.jpg", title: "Défi", text: "Le jour où tu découvres que tes limites étaient ailleurs." },
+      { n: 6, image: "/images/hotel/piscine-jardin.jpg", title: "Networking", text: "Les autres membres ne sont plus des inconnus. Ce sont tes alliés." },
+      { n: 7, image: "/images/phuket/rawai-bateaux.jpg", title: "Passage à l'action", text: "Tu lances ce que tu repousses depuis des mois. Aujourd'hui." },
+      { n: 8, image: "/images/phuket/phang-nga-rocher.jpg", title: "Coaching", text: "Un regard extérieur sur tes angles morts. Individuel et en groupe." },
+      { n: 9, image: "/images/phuket/nai-harn-coucher.jpg", title: "Plan de vie", text: "Ta vision à 10 ans, découpée en 90 jours. Signée devant le groupe." },
+      { n: 10, image: "/images/activites/catamaran.jpg", title: "Nouvelle trajectoire", text: "Tu repars avec un plan, un système et un cercle qui te tire vers le haut." },
     ],
+  },
+
+  network: {
+    eyebrow: "Chapitre VI · Le réseau",
+    title: "Tu ne seras plus jamais seul.",
+    lines: ["Les opportunités viennent des personnes.", "Les personnes viennent du réseau.", "Le réseau est la base de tout."],
+    /** Profils d'illustration (rôles types, sans nom) qui apparaissent autour du globe. */
+    profiles: [
+      "Fondatrice e-commerce · Lyon",
+      "Développeur freelance · Bordeaux",
+      "Coach sportif · Genève",
+      "Investisseur immobilier · Bruxelles",
+      "Créatrice de contenu · Paris",
+      "Consultant · Montréal",
+      "Étudiant entrepreneur · Lille",
+      "Directrice commerciale · Nantes",
+      "Infirmière en reconversion · Marseille",
+      "Fondateur SaaS · Toulouse",
+      "Avocate · Casablanca",
+      "Photographe · Nice",
+    ],
+  },
+
+  movement: {
+    eyebrow: "Chapitre VII · Le mouvement",
+    title: "Tu ne rejoins pas un programme.",
+    subtitle: "Tu rejoins une génération de personnes qui refusent la médiocrité.",
+    manifesto: [
+      "Nous nous levons avant les excuses.",
+      "Nous choisissons nos journées au lieu de les subir.",
+      "Nous tirons les autres vers le haut.",
+      "Nous préférons l'inconfort qui fait grandir au confort qui endort.",
+      "Nous ne cherchons pas la motivation. Nous construisons l'environnement.",
+    ],
+    marquee: "REFUSER LA MÉDIOCRITÉ",
+    card: {
+      label: "Membre fondateur",
+      edition: "Génération 2027",
+      placeholder: "Ton prénom",
+      hint: "Écris ton prénom : voici la carte qui t'attend.",
+    },
   },
 
   transformation: {
-    eyebrow: "Chapitre V · Transformation",
+    eyebrow: "Chapitre VIII · Transformation",
     title: "Deux versions. Une seule décision.",
     hint: "Glisse pour révéler",
-    before: {
-      label: "Version actuelle",
-      items: ["« Je commencerai lundi »", "Réveil en scrollant", "Énergie à plat dès 15 h", "Revenus qui stagnent", "Objectifs flous", "Vie en pilote automatique"],
-    },
-    after: {
-      label: "Version LOCK IN",
-      items: ["Tu commences aujourd'hui", "Routine matinale verrouillée", "Énergie stable toute la journée", "Plan de revenus à 90 jours", "Vision claire à 10 ans", "Chaque journée choisie"],
-    },
-  },
-
-  stories: {
-    eyebrow: "Chapitre VI · Les épisodes",
-    title: "Quel épisode es-tu en train de vivre ?",
-    intro:
-      "Chaque participant arrive avec son histoire. Les témoignages vidéo de la première édition arriveront ici. En attendant : les profils pour qui LOCKIN TRIP a été conçu.",
-    /**
-     * Pour publier un vrai témoignage : renseigner `video` (chemin dans public/videos/) et `person`
-     * (prénom et activité, avec l'accord écrit de la personne). Sans vidéo, la carte reste un profil type.
-     */
-    items: [
-      { episode: "E01", title: "Le salarié qui étouffe", logline: "Un bon salaire, une cage dorée. Il sait qu'il vaut plus que ça.", tag: "Liberté", video: undefined as string | undefined, person: undefined as string | undefined },
-      { episode: "E02", title: "L'entrepreneur plafonné", logline: "Son business tourne. Lui, il tourne en rond.", tag: "Business", video: undefined as string | undefined, person: undefined as string | undefined },
-      { episode: "E03", title: "La freelance épuisée", logline: "Libre sur le papier. Esclave de son agenda.", tag: "Discipline", video: undefined as string | undefined, person: undefined as string | undefined },
-      { episode: "E04", title: "Le fondateur qui a perdu le feu", logline: "Il a tout construit. Il ne sait plus pourquoi.", tag: "Mindset", video: undefined as string | undefined, person: undefined as string | undefined },
-      { episode: "E05", title: "L'ambitieux de 22 ans", logline: "Mille idées, zéro système. Il veut prendre 10 ans d'avance.", tag: "Finance", video: undefined as string | undefined, person: undefined as string | undefined },
-      { episode: "E06", title: "Celle qui recommence à zéro", logline: "Une rupture, une page blanche. Cette fois, elle l'écrit elle-même.", tag: "Santé", video: undefined as string | undefined, person: undefined as string | undefined },
+    rows: [
+      { area: "Santé", before: "Fatigué dès 15 h", after: "Énergie stable toute la journée" },
+      { area: "Mental", before: "Dispersé, anxieux", after: "Calme, clair, concentré" },
+      { area: "Confiance", before: "« Ce n'est pas pour moi »", after: "« Je l'ai déjà fait une fois »" },
+      { area: "Réseau", before: "Seul face à ses doutes", after: "Un cercle qui pousse vers le haut" },
+      { area: "Business", before: "Des idées, pas d'exécution", after: "Un plan à 90 jours, en cours" },
+      { area: "Vision", before: "Pilote automatique", after: "Une trajectoire choisie à 10 ans" },
     ],
   },
 
-  destinations: {
-    eyebrow: "Chapitre VII · Destinations",
-    title: "Quatre terrains de jeu. Une seule mission.",
-    from: { name: "Paris", lat: 48.86, lon: 2.35 },
-    items: [
-      { id: "thailande", name: "Thaïlande", place: "Phuket", image: undefined as string | undefined, lat: 7.88, lon: 98.39, mood: "Falaises, mer d'Andaman et entraînements à l'aube." },
-      { id: "bali", image: undefined as string | undefined, name: "Bali", place: "Uluwatu", lat: -8.83, lon: 115.09, mood: "Temples, rizières et silence intérieur." },
-      { id: "vietnam", image: undefined as string | undefined, name: "Vietnam", place: "Da Nang", lat: 16.05, lon: 108.2, mood: "Montagnes, énergie brute et villes qui ne dorment jamais." },
-      { id: "malaisie", image: undefined as string | undefined, name: "Malaisie", place: "Langkawi", lat: 6.35, lon: 99.8, mood: "Jungle, îles et horizons à perte de vue." },
-    ],
-  },
-
-  pricing: {
-    eyebrow: "Chapitre VIII · L'investissement",
-    title: "Le vrai prix, c'est de ne rien changer.",
+  offer: {
+    eyebrow: "Chapitre IX · L'offre",
+    question: "Que vaut une décennie de ta vie ?",
+    calculatorLabel: "Ce que tu gagnes en un an",
+    calculatorDefault: 40000,
     stuck: {
-      label: "10 ans à rester bloqué",
+      label: "10 ans à repousser le changement",
       lines: [
-        { value: 3650, suffix: "", text: "jours de plus dans la même vie" },
-        { value: 520, suffix: "", text: "lundis à te dire « cette fois, c'est la bonne »" },
-        { value: 0, suffix: "", text: "plan concret pour en sortir" },
+        { value: 3650, text: "jours de plus dans la même vie" },
+        { value: 520, text: "lundis à te dire « cette fois, c'est la bonne »" },
       ],
     },
     lockin: {
-      label: "10 jours LOCKIN",
+      label: "10 jours LOCKIN · tout compris",
       includes: [
         "10 jours d'immersion encadrée",
         "Hébergement pendant tout le séjour",
-        "Coaching santé, sport, mindset et business",
-        "Masterclass et mastermind en petit groupe",
-        "Défis, sorties et expériences sur place",
-        "Plan d'action personnalisé à 90 jours",
-        "Communauté privée à vie",
+        "Coaching santé, focus, business et finance",
+        "Masterclass, défis et networking",
+        "Plan de vie à 10 ans, découpé en 90 jours",
+        "Accès à vie à la communauté des membres",
       ],
       note: "Paiement en plusieurs fois possible.",
     },
   },
 
   final: {
-    lines: ["Le futur toi existe déjà.", "Il attend simplement que tu prennes la décision."],
+    eyebrow: "Épilogue",
+    from: { name: "Paris", lat: 48.86, lon: 2.35 },
+    destinations: [
+      { id: "thailande", name: "Thaïlande", place: "Phuket", lat: 7.88, lon: 98.39 },
+      { id: "vietnam", name: "Vietnam", place: "Da Nang", lat: 16.05, lon: 108.2 },
+      { id: "bali", name: "Bali", place: "Uluwatu", lat: -8.83, lon: 115.09 },
+      { id: "malaisie", name: "Malaisie", place: "Langkawi", lat: 6.35, lon: 99.8 },
+    ],
+    lines: ["Le futur toi existe déjà.", "La seule question est :", "Quand décides-tu de le rencontrer ?"],
     cta: "JE ME LOCK IN",
   },
 } as const;
 
-export type Pillar = (typeof lockin.pillars)[number];
+export type ExperienceItem = (typeof lockin.experiences.items)[number];

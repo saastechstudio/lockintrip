@@ -4,12 +4,12 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { lockin } from "@/content/lockin";
-import { latLonToVec3 } from "./shapes";
-import { world } from "./store";
+import { GLOBE_RADIUS, latLonToVec3 } from "./shapes";
+import { FINAL_ZOOM_END, world } from "./store";
 import { damp } from "./targets";
 
-const RADIUS = 1.7;
-const { from, items } = lockin.destinations;
+const RADIUS = GLOBE_RADIUS;
+const { from, destinations: items } = lockin.final;
 
 const arcVertex = /* glsl */ `
 varying float vT;
@@ -50,7 +50,7 @@ function arcCurve(lat: number, lon: number) {
   return new THREE.CatmullRomCurve3(pts);
 }
 
-/** Arcs de vol Paris → destination et balises lumineuses, posés sur le globe de particules. */
+/** Épilogue : arcs de vol Paris → destination et balises lumineuses, posés sur le globe de particules. */
 export function FlightArcs() {
   const group = useRef<THREE.Group>(null);
   const markers = useRef<THREE.Mesh[]>([]);
@@ -86,8 +86,9 @@ export function FlightArcs() {
     const pose = world.globe;
     if (!g || !pose) return;
     const dt = Math.min(rawDt, 1 / 20);
-    const active = world.section === "destinations";
-    const visible = active ? pose.weight : 0;
+    const inFinal = world.section === "final";
+    const active = inFinal && (world.progress.final ?? 0) < FINAL_ZOOM_END;
+    const visible = inFinal ? pose.weight : 0;
     g.visible = visible > 0.02;
     g.rotation.copy(pose.euler);
     g.position.copy(pose.offset);
