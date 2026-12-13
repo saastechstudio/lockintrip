@@ -5,8 +5,7 @@ import Stripe from "npm:stripe@17.7.0";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 export const OFFERS = {
-  explorer: { name: "Explorer", price: 1990 },
-  "all-inclusive": { name: "Explorer + vol", price: 2590 },
+  explorer: { name: "LOCKIN TRIP", price: 3500 },
 } as const;
 
 export const SESSIONS = {

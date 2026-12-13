@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/reserver" },
 };
 
-const offerIds: OfferId[] = ["explorer", "all-inclusive"];
+const offerIds: OfferId[] = ["explorer"];
 const sessionIds: SessionId[] = ["s1", "s2", "s3"];
 
 export default async function ReserverPage({
@@ -34,7 +34,7 @@ export default async function ReserverPage({
           as="h1"
           eyebrow={site.edition}
           title="Réserver ma place"
-          intro="Choisis ta formule et ta session, renseigne tes informations, puis règle ta place en ligne en toute sécurité. Ta place est confirmée dès le paiement validé, facture à l'appui."
+          intro="Choisis ta session, renseigne tes informations, puis règle ta place en ligne en toute sécurité. Ta place est confirmée dès le paiement validé, facture à l'appui."
         />
         <div className="mt-16 md:mt-20">
           <BookingForm sessions={sessions} cancelled={annule === "1"} defaultOffer={defaultOffer} defaultSession={defaultSession} defaultGoal={goal ? `Mon objectif : ${goal.title.toLowerCase()}. ` : undefined} />

@@ -20,7 +20,7 @@ import { cn, formatDay, formatPrice } from "@/lib/utils";
 type FormValues = Omit<ReservationInput, "consent" | "profile"> & { consent: boolean; profile: ReservationInput["profile"] | "" };
 
 const steps = [
-  "Tu choisis ta formule et ta session.",
+  "Tu choisis ta session.",
   "Tu règles ta place sur la page sécurisée Stripe.",
   "Tu reçois ta confirmation et ta facture par e-mail.",
 ];
@@ -58,7 +58,7 @@ export function BookingForm({
     // Le resolver garantit la conformité au schéma ; les valeurs par défaut du formulaire restent partielles.
     resolver: zodResolver(reservationSchema) as never,
     defaultValues: {
-      offer: defaultOffer ?? "all-inclusive",
+      offer: defaultOffer ?? "explorer",
       session: defaultSession ?? firstOpen,
       firstName: "",
       lastName: "",
@@ -105,8 +105,8 @@ export function BookingForm({
       )}
       <div className="space-y-12 lg:col-span-7">
         <fieldset>
-          <legend className="font-display text-2xl font-light text-ink">1. Ta formule</legend>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2" role="radiogroup">
+          <legend className="font-display text-2xl font-light text-ink">1. Ton séjour</legend>
+          <div className={`mt-6 grid gap-3 ${offers.length > 1 ? "sm:grid-cols-2" : ""}`} role="radiogroup">
             {offers.map((o) => (
               <ChoiceCard key={o.id} checked={offerId === o.id} onSelect={() => setValue("offer", o.id, { shouldValidate: true })}>
                 <div className="flex items-center justify-between gap-2">

@@ -1,4 +1,5 @@
-export type OfferId = "explorer" | "all-inclusive";
+/** Offre unique. L'identifiant « explorer » est conservé : il est enregistré dans les réservations et Stripe. */
+export type OfferId = "explorer";
 
 export type Offer = {
   id: OfferId;
@@ -15,8 +16,8 @@ export type Offer = {
 export const offers: Offer[] = [
   {
     id: "explorer",
-    name: "Explorer",
-    price: 1990,
+    name: "LOCKIN TRIP",
+    price: 3500,
     pitch: "Le programme complet sur place. Tu organises ton vol.",
     includes: [
       "Hôtel 6 nuits (séjour de 7 jours)",
@@ -39,24 +40,10 @@ export const offers: Offer[] = [
       "D'autres surprises",
     ],
     excludes: ["Vol non inclus"],
-    cta: "Réserver",
-  },
-  {
-    id: "all-inclusive",
-    name: "Explorer + vol",
-    price: 2590,
-    pitch: "Le programme complet, avec ton vol aller-retour depuis la France.",
-    includes: [
-      "Tout Explorer",
-      "Vol aller-retour France → Phuket",
-      "Accompagnement avant départ",
-      "Groupe privé avant séjour",
-    ],
     cta: "Réserver ma place",
-    featured: true,
-    badge: "Vol inclus",
   },
 ];
 
 export const startingPrice = Math.min(...offers.map((o) => o.price));
-export const getOffer = (id: OfferId) => offers.find((o) => o.id === id)!;
+/** Une ancienne réservation peut porter une offre qui n'existe plus : renvoie alors undefined. */
+export const getOffer = (id: string) => offers.find((o) => o.id === id);

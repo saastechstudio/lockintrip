@@ -39,7 +39,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "L'assurance voyage est-elle incluse ?",
-        a: "Oui. L'assurance voyage est incluse dans le tarif, quelle que soit la formule choisie.",
+        a: "Oui. L'assurance voyage est incluse dans le tarif.",
       },
       {
         q: "Les transports sont-ils compris ?",
@@ -55,7 +55,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Les vols sont-ils inclus ?",
-        a: "Le vol aller-retour depuis la France est inclus dans la formule Explorer + vol. Avec la formule Explorer, tu réserves ton vol toi-même. Dans les deux formules, le transport de l'aéroport à l'hôtel et pour tous les déplacements du séjour est compris.",
+        a: "Non, tu réserves ton vol toi-même. Une fois sur place, le transport de l'aéroport à l'hôtel et pour tous les déplacements du séjour est compris.",
       },
       {
         q: "Comment se déroule l'hébergement ?",
@@ -76,7 +76,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Comment se passe la réservation ?",
-        a: "Tu choisis ta formule et ta session, tu remplis tes informations en deux minutes, puis tu règles ta place en ligne. Tu reçois immédiatement ta confirmation et ta facture, puis l'invitation au groupe privé avant le séjour.",
+        a: "Tu choisis ta session, tu remplis tes informations en deux minutes, puis tu règles ta place en ligne. Tu reçois immédiatement ta confirmation et ta facture, puis l'invitation au groupe privé avant le séjour.",
       },
       {
         q: "Mon entreprise peut-elle prendre en charge le séjour ?",

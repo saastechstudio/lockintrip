@@ -13,7 +13,7 @@ export const excursion = {
   eyebrow: "Pendant la semaine",
   title: "Une excursion en groupe au cœur de la semaine",
   body: "Au cours du séjour, tout le groupe part en excursion pour découvrir la région et faire une vraie pause, ensemble.",
-  points: ["Incluse dans les deux formules", "Avec tout le groupe", "Transport compris"],
+  points: ["Incluse dans le séjour", "Avec tout le groupe", "Transport compris"],
 };
 
 export const soiree = {
