@@ -196,7 +196,7 @@ export function BookingForm({
           </div>
 
           <label className="mt-7 flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-muted">
-            <input type="checkbox" className="mt-1 size-4 accent-[var(--color-bordeaux)]" {...register("consent")} />
+            <input type="checkbox" className="mt-1 size-4 accent-[#1a3326]" {...register("consent")} />
             <span>
               J&apos;accepte que mes informations soient utilisées pour traiter ma demande, conformément à la{" "}
               <Link href="/confidentialite" className="text-ink underline underline-offset-4" target="_blank">
@@ -211,37 +211,37 @@ export function BookingForm({
 
       <aside className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <div className="overflow-hidden rounded-[20px] bg-bordeaux p-8 text-ivory md:p-10">
-            <p className="eyebrow text-pierre">Ta sélection</p>
+          <div className="bg-ivory overflow-hidden rounded-[14px] p-8 text-ink md:p-10">
+            <p className="eyebrow text-accent">Ta sélection</p>
             <AnimatePresence mode="wait">
               <motion.div key={`${offer.id}-${session.id}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
                 <p className="font-display mt-5 text-3xl font-light">{offer.name}</p>
-                <p className="mt-1 text-sm text-ivory/65">
+                <p className="mt-1 text-sm text-muted">
                   {session.label} · {formatDay(session.start)} → {formatDay(session.end)} · Phuket
                 </p>
-                <p className="font-display mt-8 text-6xl font-light tracking-[-0.03em]">{formatPrice(offer.price)}</p>
-                <p className="mt-1 text-xs text-ivory/55">TTC par personne · facture envoyée par e-mail</p>
+                <p className="font-display mt-8 text-6xl font-normal tracking-[-0.03em] text-accent">{formatPrice(offer.price)}</p>
+                <p className="mt-1 text-xs text-muted">TTC par personne · facture envoyée par e-mail</p>
               </motion.div>
             </AnimatePresence>
-            <div className="my-8 h-px bg-ivory/15" />
+            <div className="my-8 h-0.5 bg-ink" />
             <ol className="space-y-4">
               {steps.map((s, i) => (
-                <li key={s} className="flex gap-4 text-sm text-ivory/80">
-                  <span className="font-display text-pierre">{i + 1}</span>
+                <li key={s} className="flex gap-4 text-sm text-ink-soft">
+                  <span className="font-display text-accent">{i + 1}</span>
                   {s}
                 </li>
               ))}
             </ol>
-            <Button type="submit" size="lg" variant="light" disabled={isSubmitting} className="mt-10 w-full">
+            <Button type="submit" size="lg" disabled={isSubmitting} className="mt-10 h-14 w-full text-base">
               {isSubmitting ? <Loader2 className="animate-spin" /> : null}
               {isSubmitting ? "Redirection vers le paiement" : `Payer ${formatPrice(offer.price)}`}
               {!isSubmitting && <ArrowRight />}
             </Button>
-            <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-ivory/55">
+            <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted">
               <Lock className="size-3" /> Paiement sécurisé par Stripe · carte, Apple Pay, Google Pay · en 3 ou 4 fois avec Klarna
             </p>
             {error && (
-              <p role="alert" className="mt-4 rounded-xl bg-ivory/10 p-3 text-center text-sm text-ivory">
+              <p role="alert" className="mt-4 rounded-lg bg-accent/10 p-3 text-center text-sm text-ink">
                 {error}
               </p>
             )}
@@ -273,14 +273,14 @@ function ChoiceCard({
       className={cn(
         "glass-red relative rounded-2xl p-5 text-left transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40",
         checked
-          ? "!border-white/70 ring-4 ring-white/15"
-          : "hover:!border-white/45",
+          ? "outline outline-[3px] outline-offset-0 outline-ivory"
+          : "hover:bg-[#234332]",
       )}
     >
       <span
         className={cn(
           "absolute right-4 top-4 grid size-5 place-items-center rounded-full border transition-colors",
-          checked ? "border-btn bg-btn text-on-btn" : "border-white/30",
+          checked ? "border-ivory bg-ivory text-ruby-deep" : "border-ivory/50",
         )}
       >
         {checked && <Check className="size-3" strokeWidth={2.5} />}
@@ -315,7 +315,7 @@ function Field({
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-2 text-xs text-red-800">
+    <p role="alert" className="mt-2 rounded bg-ruby-deep px-2 py-1 text-xs text-ivory">
       {message}
     </p>
   );

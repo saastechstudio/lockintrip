@@ -57,7 +57,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild size="sm" variant={light ? "light" : "primary"} className="hidden sm:inline-flex">
+          <Button asChild size="sm" variant="light" className="hidden sm:inline-flex">
             <Link href="/reserver">
               Réserver
               <ArrowUpRight />

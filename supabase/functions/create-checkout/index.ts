@@ -99,7 +99,7 @@ Deno.serve(async (req) => {
       invoice_creation: {
         enabled: true,
         invoice_data: {
-          description: `LOCKIN TRIP — ${offer.name} · ${session.label} (${session.dates}) · Phuket`,
+          description: `${offer.name} · ${session.label} (${session.dates}) · Phuket`,
           metadata: { reservation_id: reservation.id },
           footer: "Merci pour ta confiance. Contact : contact@lockintrip.com",
         },
@@ -109,7 +109,7 @@ Deno.serve(async (req) => {
         price_data: {
           currency: "eur",
           unit_amount: offer.price * 100,
-          product_data: { name: `LOCKIN TRIP — ${offer.name}`, description: `${session.label} · ${session.dates} · Phuket` },
+          product_data: { name: offer.name, description: `${session.label} · ${session.dates} · Phuket` },
         },
       }],
       success_url: `${site}/reserver/confirmation?session_id={CHECKOUT_SESSION_ID}`,

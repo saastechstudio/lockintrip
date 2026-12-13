@@ -5,23 +5,24 @@
  * Univers de club privé : béton ciré, travertin, pierre naturelle, bordeaux profond.
  */
 @theme {
-  --color-ivory: #f7f4ef;
-  --color-pierre: #f0a0b0;
-  --color-pierre-soft: #fbe6ea;
-  --color-concrete: #a9a39a;
-  --color-concrete-deep: #7c766d;
-  --color-bordeaux: #8e1230;
-  --color-bordeaux-light: #a8183a;
-  --color-bordeaux-deep: #5a0a1c;
-  --color-terracotta: #b8322a;
-  --color-ruby-deep: #4a0716;
-  --color-accent: #8e1230;
-  --color-btn: #8e1230;
-  --color-btn-hover: #a8183a;
-  --color-on-btn: #f7f4ef;
-  --color-ink: #1d1d1d;
-  --color-ink-soft: #3a3633;
-  --color-muted: #66605a;
+  /* Palette LOCKIN : rouge-orange, crème, vert bouteille (les anciens noms sont gardés). */
+  --color-ivory: #f4e8d4;
+  --color-pierre: #f4e8d4;
+  --color-pierre-soft: #f9f1e4;
+  --color-concrete: #8a8174;
+  --color-concrete-deep: #5f584e;
+  --color-bordeaux: #d2401c;
+  --color-bordeaux-light: #b8361a;
+  --color-bordeaux-deep: #1a3326;
+  --color-terracotta: #d2401c;
+  --color-ruby-deep: #0e2117;
+  --color-accent: #d2401c;
+  --color-btn: #1a3326;
+  --color-btn-hover: #0e2117;
+  --color-on-btn: #f4e8d4;
+  --color-ink: #0e2117;
+  --color-ink-soft: #243b2f;
+  --color-muted: #4d5a51;
 
   --font-display: var(--font-fraunces), "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -40,17 +41,17 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Fond rouge : le texte et les accents sont clairs ; seuls les aplats ivoire (boutons, pastilles) rétablissent les teintes sombres. */
+  /* Fond rouge-orange : texte crème, boutons vert bouteille. Les aplats crème (.bg-ivory) repassent en encre verte. */
   body {
-    --color-ink: #fff5f6;
-    --color-ink-soft: #f6d9de;
-    --color-muted: #ecc0c9;
-    --color-concrete: #d99aa8;
-    --color-concrete-deep: #e5aab6;
-    --color-accent: #f0a0b0;
-    --color-btn: #f7f4ef;
-    --color-btn-hover: #ffffff;
-    --color-on-btn: #5a0a1c;
+    --color-ink: #f4e8d4;
+    --color-ink-soft: #f8eee0;
+    --color-muted: #f6e2cc;
+    --color-concrete: #f1d6bf;
+    --color-concrete-deep: #f4dfca;
+    --color-accent: #f4e8d4;
+    --color-btn: #1a3326;
+    --color-btn-hover: #0e2117;
+    --color-on-btn: #f4e8d4;
     background: var(--color-bordeaux);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -61,20 +62,20 @@
   }
 
   .bg-ivory {
-    --color-ink: #1d1d1d;
-    --color-ink-soft: #3a3633;
-    --color-muted: #66605a;
-    --color-concrete: #a9a39a;
-    --color-concrete-deep: #7c766d;
-    --color-accent: #8e1230;
-    --color-btn: #8e1230;
-    --color-btn-hover: #a8183a;
-    --color-on-btn: #f7f4ef;
+    --color-ink: #0e2117;
+    --color-ink-soft: #243b2f;
+    --color-muted: #4d5a51;
+    --color-concrete: #8a8174;
+    --color-concrete-deep: #5f584e;
+    --color-accent: #b8361a;
+    --color-btn: #1a3326;
+    --color-btn-hover: #0e2117;
+    --color-on-btn: #f4e8d4;
   }
 
   ::selection {
-    background: #f0a0b0;
-    color: #2a0610;
+    background: #1a3326;
+    color: #f4e8d4;
   }
 
   :focus-visible {
@@ -282,3 +283,36 @@ html.lenis, html.lenis body { height: auto; }
   from { height: var(--radix-accordion-content-height); opacity: 1; }
   to { height: 0; opacity: 0; }
 }
+
+/* ───────── Aplats : pas de verre dépoli, de reflets ni de textures ───────── */
+.glass,
+.glass-light,
+.glass-red,
+.card-lux {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #1a3326;
+  border: 0;
+  box-shadow: none;
+}
+.glass { background: rgb(14 33 23 / 0.9); }
+.glass::before,
+.glass-light::before,
+.glass-red::before,
+.card-lux::before,
+.glass-frame::after,
+.tex-concrete::before,
+.tex-travertine::before,
+.grain::after { display: none; }
+.card-lux { border-radius: 14px; }
+.glass-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: transparent;
+  border: 1.5px solid rgb(244 232 212 / 0.5);
+  box-shadow: none;
+}
+.glass-frame { border: 0; box-shadow: none; }
+.gauge-fill { background: #f4e8d4; box-shadow: none; }
+.gauge-dot { background: #f4e8d4; border-color: #1a3326; box-shadow: none; }
+.hairline { background: color-mix(in oklab, var(--color-ink) 25%, transparent); }

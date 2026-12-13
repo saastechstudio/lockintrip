@@ -16,7 +16,7 @@ export default function Cgv() {
         Les présentes conditions régissent la vente des séjours LOCKIN TRIP. Elles s&apos;appliquent conformément aux
         dispositions du Code du tourisme relatives aux forfaits touristiques (articles L211-1 et suivants).
       </p>
-      <h2>2. Formules et prix</h2>
+      <h2>2. Prix</h2>
       <ul>
         {offers.map((o) => (
           <li key={o.id}>
