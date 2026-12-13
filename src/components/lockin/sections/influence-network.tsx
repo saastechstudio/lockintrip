@@ -49,8 +49,9 @@ function buildNetwork() {
   return { nodes, edges, neighbors };
 }
 
-const GOLD = [212, 175, 55];
-const COLD = [96, 108, 126];
+// Crème = influence qui pousse, rouge-orange = influence qui freine (fond vert).
+const GOLD = [244, 232, 212];
+const COLD = [210, 64, 28];
 const mixColor = (v: number, alpha: number) => {
   const t = (v + 1) / 2;
   const c = COLD.map((c0, i) => Math.round(c0 + (GOLD[i] - c0) * t));
@@ -173,22 +174,12 @@ export function InfluenceNetwork({ mode, onYou }: { mode: Mode; onYou?: (v: numb
           ctx.arc(x, y, r + (1 - n.pulse) * 22, 0, Math.PI * 2);
           ctx.stroke();
         }
-        const glow = Math.max(n.v, 0);
-        if (glow > 0.2) {
-          const g = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
-          g.addColorStop(0, `rgba(212,175,55,${0.35 * glow})`);
-          g.addColorStop(1, "rgba(212,175,55,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(x, y, r * 5, 0, Math.PI * 2);
-          ctx.fill();
-        }
         ctx.fillStyle = mixColor(n.v, you ? 1 : 0.9);
         ctx.beginPath();
         ctx.arc(x, y, r * (you ? 1 + 0.06 * Math.sin(time / 300) : 1), 0, Math.PI * 2);
         ctx.fill();
         if (you) {
-          ctx.fillStyle = "#000";
+          ctx.fillStyle = "#0e2117";
           ctx.font = "600 8px Inter, system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";

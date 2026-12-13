@@ -6,11 +6,19 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Three.js + React Thre
 
 ## Page d'accueil immersive
 
-La page d'accueil (`src/app/(lockin)/`) raconte en 11 chapitres l'idée centrale :
+La page d'accueil (`src/app/(lockin)/`) raconte en 12 chapitres l'idée centrale :
 « Tu n'as pas besoin de plus d'informations. Tu as besoin du bon environnement. »
-Prologue, le piège, la révélation, la science de l'environnement, les expériences LOCKIN,
-les 10 jours, le réseau, le mouvement, la transformation, l'offre, la décision.
+Prologue, le piège, la révélation, la science de l'environnement, la méthode (7 piliers),
+les expériences LOCKIN, les 10 jours, le réseau, le mouvement, la transformation, l'offre, la décision.
 
+- **Direction artistique** : rouge-orange `#D2401C`, crème `#F4E8D4`, vert bouteille `#1A3326`.
+  Aplats, titres en serif (Fraunces), pas de reflets, halos ni verre flouté.
+  Le fond change selon le chapitre (variables CSS en haut de `lockin.css`, miroir pour la 3D dans `world/theme.ts`).
+- **Introduction** (`sections/intro.tsx`) : compteur 0 → 10 jours, le constat, les 7 piliers en rafale,
+  le cadenas qui se ferme, puis trois rideaux. Défiler, appuyer sur une touche ou « Passer l'intro » la saute ;
+  désactivée si `prefers-reduced-motion`.
+- **La méthode** (`sections/method.tsx`) : sommaire des 7 piliers puis un panneau plein écran par pilier.
+  Textes dans `lockin.method` : à valider avec le contenu réel du séjour.
 - **Une seule scène WebGL** (`src/components/lockin/world/`) fixe derrière la page : ~5 000 à 11 000 particules
   qui changent de forme selon le chapitre (planète → tunnel → silence puis explosion → galaxie → 5 formes
   d'expériences → réseau mondial → soleil → globe avec zoom sur chaque destination).

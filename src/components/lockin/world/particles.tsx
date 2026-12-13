@@ -5,6 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { lockin } from "@/content/lockin";
 import { experienceShapes, galaxy, globe, mulberry32, scatter, sun, tunnel } from "./shapes";
+import { chapterInks, palette } from "./theme";
 import { world } from "./store";
 import { damp, globeAngles, sceneTargets, wrapAngle } from "./targets";
 
@@ -95,7 +96,7 @@ void main() {
   gl_PointSize = clamp(size * (10. / max(depth, .1)), 1.2, 64.);
 
   vAlpha = smoothstep(.3, 1.8, depth) * (1. - smoothstep(26., 36., depth));
-  vGold = step(.58, aRand.y);
+  vGold = step(.84, aRand.y);
   vHeat = morph + uExplode * .8;
 }
 `;
@@ -112,14 +113,13 @@ varying float vGold;
 varying float vHeat;
 
 void main() {
+  // Point net, sans halo : un aplat rond, comme une trame d'impression.
   float d = length(gl_PointCoord - .5);
-  float disc = smoothstep(.5, .0, d);
-  float core = smoothstep(.18, .0, d);
+  float disc = 1. - smoothstep(.26, .36, d);
   vec3 base = mix(uWhite, uGold, vGold);
   vec3 col = mix(base, uTint, uTintAmt * (.55 + .45 * vGold));
-  col += core * .6 + vHeat * .25;
-  float a = (disc * .55 + core * .8) * vAlpha * uIntensity;
-  if (a < .004) discard;
+  float a = disc * min(vAlpha * uIntensity * (.75 + vHeat * .25), 1.);
+  if (a < .01) discard;
   gl_FragColor = vec4(col * a, a);
 }
 `;
@@ -136,7 +136,9 @@ export function Particles({ count }: { count: number }) {
     yaw: 0, pitch: 0.35, autoYaw: -1.2,
     gOffset: new THREE.Vector3(0, -1.6, 0), gScale: 1.4,
     sOffset: new THREE.Vector3(), sScale: 1,
-    tint: new THREE.Color("#d4af37"),
+    tint: new THREE.Color(palette.greenInk),
+    base: new THREE.Color(palette.cream),
+    accent: new THREE.Color(palette.greenInk),
   });
   const tmp = useMemo(() => ({ euler: new THREE.Euler(0, 0, 0, "XYZ"), m4: new THREE.Matrix4(), color: new THREE.Color() }), []);
 
@@ -164,8 +166,8 @@ export function Particles({ count }: { count: number }) {
       uSize: { value: 2.2 }, uPixelRatio: { value: 1 },
       uGlobeRot: { value: new THREE.Matrix3() }, uGlobeOffset: { value: new THREE.Vector3() }, uGlobeScale: { value: 1 },
       uShapeOffset: { value: new THREE.Vector3() }, uShapeScale: { value: 1 },
-      uWhite: { value: new THREE.Color("#f4f1ea") }, uGold: { value: new THREE.Color("#d4af37") },
-      uTint: { value: new THREE.Color("#d4af37") }, uTintAmt: { value: 0 }, uIntensity: { value: 0 },
+      uWhite: { value: new THREE.Color(palette.cream) }, uGold: { value: new THREE.Color(palette.greenInk) },
+      uTint: { value: new THREE.Color(palette.greenInk) }, uTintAmt: { value: 0 }, uIntensity: { value: 0 },
     }),
     [],
   );
@@ -198,7 +200,12 @@ export function Particles({ count }: { count: number }) {
     a.sOffset.lerp(T.shapeOffset, 1 - Math.exp(-3 * dt));
     a.sScale = damp(a.sScale, T.shapeScale, 3, dt);
 
-    const tint = T.shapeTint !== undefined ? shapeColors[T.shapeTint] : tmp.color.set(T.tint);
+    // Les couleurs suivent le fond du chapitre (rouge, vert ou crème).
+    const inks = chapterInks[world.section];
+    const fade = 1 - Math.exp(-4 * dt);
+    a.base.lerp(tmp.color.set(inks.base), fade);
+    a.accent.lerp(tmp.color.set(inks.accent), fade);
+    const tint = T.shapeTint !== undefined ? shapeColors[T.shapeTint] : a.accent;
     a.tint.lerp(tint, 1 - Math.exp(-3 * dt));
 
     // Globe : rotation automatique, puis cap sur la destination active.
@@ -232,6 +239,8 @@ export function Particles({ count }: { count: number }) {
     u.uIntensity.value = a.intensity;
     u.uTintAmt.value = a.tintAmt;
     u.uTint.value.copy(a.tint);
+    u.uWhite.value.copy(a.base);
+    u.uGold.value.copy(a.accent);
     u.uGlobeRot.value.setFromMatrix4(tmp.m4);
     u.uGlobeOffset.value.copy(a.gOffset);
     u.uGlobeScale.value = a.gScale;
@@ -260,7 +269,8 @@ export function Particles({ count }: { count: number }) {
         uniforms={uniforms}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
+        premultipliedAlpha
       />
     </points>
   );

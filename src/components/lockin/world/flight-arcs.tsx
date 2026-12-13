@@ -27,7 +27,7 @@ void main() {
   float drawn = step(vT, uProgress);
   float head = smoothstep(uProgress - .12, uProgress, vT) * drawn;
   float a = drawn * (.35 + head * .9) * uOpacity;
-  gl_FragColor = vec4(uColor * a * 1.6, a);
+  gl_FragColor = vec4(uColor * a, a);
 }
 `;
 
@@ -66,10 +66,11 @@ export function FlightArcs() {
           material: new THREE.ShaderMaterial({
             vertexShader: arcVertex,
             fragmentShader: arcFragment,
-            uniforms: { uProgress: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color("#f3d27a") } },
+            uniforms: { uProgress: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color("#f4e8d4") } },
             transparent: true,
             depthWrite: false,
-            blending: THREE.AdditiveBlending,
+            blending: THREE.NormalBlending,
+            premultipliedAlpha: true,
           }),
           position: new THREE.Vector3(...latLonToVec3(d.lat, d.lon, RADIUS)),
         };
@@ -77,7 +78,7 @@ export function FlightArcs() {
     [],
   );
   const origin = useMemo(() => new THREE.Vector3(...latLonToVec3(from.lat, from.lon, RADIUS)), []);
-  const markerMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#f6e7a8", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), []);
+  const markerMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#f4e8d4", transparent: true, depthWrite: false }), []);
   const ringGeo = useMemo(() => new THREE.RingGeometry(0.04, 0.052, 40), []);
   const head = useRef<THREE.Mesh>(null);
 
@@ -137,7 +138,7 @@ export function FlightArcs() {
             }}
             geometry={ringGeo}
           >
-            <meshBasicMaterial color="#d4af37" transparent depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#0e2117" transparent depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
         </group>
       ))}

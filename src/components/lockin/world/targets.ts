@@ -98,6 +98,11 @@ export function sceneTargets(section: SectionId, p: number, intro: number, mobil
       T.intensity = 0.3;
       T.tintAmt = 0.3;
       break;
+    case "method":
+      // Les panneaux des piliers couvrent l'écran : une poussière discrète suffit.
+      T.scatter = 1;
+      T.intensity = 0.35;
+      break;
     case "experiences":
       T.shapeW = 1;
       T.shape = steppedIndex(p, shapes);

@@ -31,7 +31,7 @@ varying float vT;
 void main() {
   float a = vDraw * uOpacity * (.25 + .35 * sin(vT * 3.1416));
   if (a < .003) discard;
-  gl_FragColor = vec4(vec3(1., .86, .5) * a, a);
+  gl_FragColor = vec4(vec3(.957, .91, .83) * a, a);
 }
 `;
 const nodeVertex = /* glsl */ `
@@ -55,7 +55,7 @@ void main() {
   float d = length(gl_PointCoord - .5);
   float a = smoothstep(.5, .0, d) * vOn * uOpacity;
   if (a < .003) discard;
-  gl_FragColor = vec4(vec3(1., .93, .7) * a, a);
+  gl_FragColor = vec4(vec3(.94, .54, .36) * a, a);
 }
 `;
 
@@ -117,7 +117,7 @@ export function NetworkArcs() {
     const ng = new THREE.BufferGeometry();
     ng.setAttribute("position", new THREE.Float32BufferAttribute(nodePos, 3));
     ng.setAttribute("aOrder", new THREE.Float32BufferAttribute(nodeOrder, 1));
-    const common = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+    const common = { transparent: true, depthWrite: false, blending: THREE.NormalBlending, premultipliedAlpha: true };
     return {
       lines: lg,
       nodes: ng,

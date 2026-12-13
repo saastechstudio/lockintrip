@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { lockin } from "@/content/lockin";
 import { gsap } from "../scroll/gsap";
 import { useChapter } from "../scroll/use-chapter";
-import { world } from "../world/store";
+import { onIntroDone, world } from "../world/store";
 import { MagneticButton } from "../ui/magnetic-button";
 import { LockIcon } from "../ui/lock-icon";
 import { Split } from "../ui/split";
@@ -26,6 +26,7 @@ export function Hero() {
   useEffect(() => {
     const el = root.current!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let stopWaiting = () => {};
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el);
       const quote = q("[data-quote]")[0] as HTMLElement;
@@ -44,7 +45,9 @@ export function Hero() {
       gsap.set(q("[data-quote] .lk-word"), { yPercent: 110, opacity: 0, filter: "blur(10px)" });
       document.documentElement.classList.add("lk-ready");
 
-      const tl = gsap.timeline({ delay: 0.4, defaults: { ease: "expo.out" } });
+      // Démarre quand l'introduction a levé ses rideaux.
+      const tl = gsap.timeline({ paused: true, delay: 0.15, defaults: { ease: "expo.out" } });
+      stopWaiting = onIntroDone(() => tl.play());
       tl.to(world, { intro: 1, duration: 5.2, ease: "power2.inOut" }, 0)
         .to(q("[data-quote] .lk-word"), { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.4, stagger: 0.11 }, 0.2)
         .to(quote, { y: 0, scale: 1, duration: 1.6, ease: "expo.inOut" }, 2.9)
@@ -69,7 +72,10 @@ export function Hero() {
         scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
       });
     }, el);
-    return () => ctx.revert();
+    return () => {
+      stopWaiting();
+      ctx.revert();
+    };
   }, []);
 
   return (

@@ -137,7 +137,7 @@ export function Offer() {
               {offer.lockin.includes.map((i) => (
                 <li key={i} className="flex gap-3">
                   <span className="lk-check" aria-hidden>
-                    ✦
+                    —
                   </span>
                   {i}
                 </li>

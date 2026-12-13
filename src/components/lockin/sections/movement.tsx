@@ -99,7 +99,7 @@ export function Movement() {
         <div className="lk-marquee__track">
           {Array.from({ length: 8 }, (_, i) => (
             <span key={i}>
-              {movement.marquee} <i>✦</i>
+              {movement.marquee} <i>/</i>
             </span>
           ))}
         </div>

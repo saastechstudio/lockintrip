@@ -8,6 +8,14 @@ export const lockin = {
   durationDays: 10,
   bookingHref: "/reserver",
 
+  intro: {
+    skip: "Passer l'intro",
+    count: "jours",
+    lines: ["Même environnement.", "Mêmes habitudes.", "Même vie."],
+    switchLine: "Change d'environnement.",
+    lock: "LOCK IN",
+  },
+
   hero: {
     quote: "Dans 10 ans, ta vie sera le résultat des décisions que tu prends aujourd'hui.",
     title: "LOCKIN TRIP",
@@ -66,8 +74,66 @@ export const lockin = {
     quoteAuthor: "Jim Rohn",
   },
 
+  method: {
+    eyebrow: "Chapitre IV · La méthode LOCKIN",
+    title: "7 piliers. Une seule trajectoire.",
+    intro:
+      "Chaque journée du séjour travaille les sept en même temps. Pas de module à cocher : un environnement où chaque pilier tire les autres vers le haut.",
+    pillars: [
+      {
+        id: "mental",
+        name: "Mental",
+        promise: "Reprendre le contrôle de ta tête.",
+        text: "Clarté, confiance, gestion du stress. Tu identifies les histoires qui te freinent et tu repars avec des routines mentales simples à tenir.",
+        practices: ["Journal du matin", "Coaching individuel", "Défis d'inconfort"],
+      },
+      {
+        id: "sante",
+        name: "Santé",
+        promise: "Ton corps, ton premier capital.",
+        text: "Sommeil, nutrition, mouvement. Dix jours pour sentir la différence, et un protocole réaliste pour la garder en rentrant.",
+        practices: ["Sport chaque matin", "Repas pensés pour l'énergie", "Sommeil réglé"],
+      },
+      {
+        id: "discipline",
+        name: "Discipline",
+        promise: "Faire ce que tu as dit. Même sans envie.",
+        text: "La discipline n'est pas un trait de caractère, c'est un cadre. Pendant dix jours, le cadre est là, et tu apprends à le reconstruire chez toi.",
+        practices: ["Réveil à heure fixe", "Engagements tenus devant le groupe", "Suivi quotidien"],
+      },
+      {
+        id: "productivite",
+        name: "Productivité",
+        promise: "Moins d'agitation, plus de résultats.",
+        text: "Priorités, blocs de concentration, téléphone à sa place. Tu avances sur ton vrai projet pendant le séjour, pas sur une to-do list.",
+        practices: ["Blocs de deep work", "Méthode de priorisation", "Zéro notification"],
+      },
+      {
+        id: "business",
+        name: "Business",
+        promise: "Passer de l'idée à l'exécution.",
+        text: "Ton projet sur la table, avec des entrepreneurs qui l'ont déjà fait. Offre, clients, vente : tu repars avec les prochaines actions écrites.",
+        practices: ["Masterclass", "Ateliers en petit groupe", "Pitch devant le groupe"],
+      },
+      {
+        id: "finance",
+        name: "Finance",
+        promise: "Comprendre l'argent pour arrêter de le subir.",
+        text: "Budget, épargne, revenus, investissement : les bases que l'école n'enseigne pas, appliquées à ta situation.",
+        practices: ["Bilan de ta situation", "Plan d'épargne et d'investissement", "Leviers de revenus"],
+      },
+      {
+        id: "liberte",
+        name: "Liberté",
+        promise: "Construire la vie que tu choisis.",
+        text: "Le pilier qui relie tous les autres : où tu veux vivre, travailler, avec qui. Ta vision à 10 ans, découpée en 90 jours.",
+        practices: ["Vision à 10 ans", "Plan d'action 90 jours", "La communauté après le séjour"],
+      },
+    ],
+  },
+
   experiences: {
-    eyebrow: "Chapitre IV · Les expériences LOCKIN",
+    eyebrow: "Chapitre V · Les expériences LOCKIN",
     pillars: ["Mental", "Santé", "Discipline", "Productivité", "Business", "Finance", "Liberté"],
     items: [
       {
@@ -76,7 +142,7 @@ export const lockin = {
         tagline: "Transformation physique.",
         text: "Ton corps est ton premier capital. Tu réapprends à fonctionner à pleine puissance — et tu repars avec un protocole que tu peux tenir.",
         gains: ["Sommeil", "Nutrition", "Sport", "Énergie"],
-        color: "#9fe3c4",
+        color: "#f4e8d4",
       },
       {
         id: "focus",
@@ -84,7 +150,7 @@ export const lockin = {
         tagline: "Élimination des distractions.",
         text: "Téléphone sous scellé, environnement sans bruit. Tu retrouves ce que tu avais perdu : la capacité de travailler profondément.",
         gains: ["Concentration", "Discipline", "Deep work"],
-        color: "#ffffff",
+        color: "#0e2117",
       },
       {
         id: "business",
@@ -92,7 +158,7 @@ export const lockin = {
         tagline: "Création et croissance.",
         text: "Ton vrai projet, sur la table, avec des entrepreneurs qui l'ont déjà fait. Tu repars avec une stratégie — et la pression saine du groupe pour l'exécuter.",
         gains: ["Stratégie", "Exécution", "Réseau"],
-        color: "#d4af37",
+        color: "#f9c9a8",
       },
       {
         id: "freedom",
@@ -100,7 +166,7 @@ export const lockin = {
         tagline: "Construction de liberté.",
         text: "Budget, investissement, revenus. Tu comprends comment l'argent travaille — et tu construis ce qui te rendra libre de ton temps et de ton lieu.",
         gains: ["Finance", "Investissement", "Patrimoine"],
-        color: "#8fd3ff",
+        color: "#fff6e8",
       },
       {
         id: "elite",
@@ -108,13 +174,13 @@ export const lockin = {
         tagline: "Transformation 360°.",
         text: "Les quatre univers réunis, en petit groupe, avec un suivi individuel. L'expérience ultime pour celles et ceux qui veulent tout reconstruire.",
         gains: ["Health", "Focus", "Business", "Freedom", "Suivi individuel"],
-        color: "#f3d27a",
+        color: "#1a3326",
       },
     ],
   },
 
   days: {
-    eyebrow: "Chapitre V · Les 10 jours",
+    eyebrow: "Chapitre VI · Les 10 jours",
     title: "Tu ne lis pas le programme. Tu le vis.",
     intro: "Une journée type commence avant le soleil et se termine quand tu as tenu ta parole.",
     schedule: [
@@ -141,7 +207,7 @@ export const lockin = {
   },
 
   network: {
-    eyebrow: "Chapitre VI · Le réseau",
+    eyebrow: "Chapitre VII · Le réseau",
     title: "Tu ne seras plus jamais seul.",
     lines: ["Les opportunités viennent des personnes.", "Les personnes viennent du réseau.", "Le réseau est la base de tout."],
     /** Profils d'illustration (rôles types, sans nom) qui apparaissent autour du globe. */
@@ -162,7 +228,7 @@ export const lockin = {
   },
 
   movement: {
-    eyebrow: "Chapitre VII · Le mouvement",
+    eyebrow: "Chapitre VIII · Le mouvement",
     title: "Tu ne rejoins pas un programme.",
     subtitle: "Tu rejoins une génération de personnes qui refusent la médiocrité.",
     manifesto: [
@@ -182,7 +248,7 @@ export const lockin = {
   },
 
   transformation: {
-    eyebrow: "Chapitre VIII · Transformation",
+    eyebrow: "Chapitre IX · Transformation",
     title: "Deux versions. Une seule décision.",
     hint: "Glisse pour révéler",
     rows: [
@@ -196,7 +262,7 @@ export const lockin = {
   },
 
   offer: {
-    eyebrow: "Chapitre IX · L'offre",
+    eyebrow: "Chapitre X · L'offre",
     question: "Que vaut une décennie de ta vie ?",
     calculatorLabel: "Ce que tu gagnes en un an",
     calculatorDefault: 40000,

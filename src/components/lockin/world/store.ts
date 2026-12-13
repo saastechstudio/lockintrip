@@ -10,6 +10,7 @@ export type SectionId =
   | "trap"
   | "revelation"
   | "science"
+  | "method"
   | "experiences"
   | "days"
   | "network"
@@ -41,3 +42,21 @@ export function setSection(id: SectionId, progress: number) {
 
 /** Phase « zoom sur les destinations » de l'épilogue (avant le plan large final). */
 export const FINAL_ZOOM_END = 0.72;
+
+/** Fin de l'introduction animée : le prologue attend ce signal pour démarrer. */
+const introListeners = new Set<() => void>();
+export const introGate = { done: false };
+export function onIntroDone(cb: () => void) {
+  if (introGate.done) {
+    cb();
+    return () => {};
+  }
+  introListeners.add(cb);
+  return () => void introListeners.delete(cb);
+}
+export function finishIntro() {
+  if (introGate.done) return;
+  introGate.done = true;
+  introListeners.forEach((cb) => cb());
+  introListeners.clear();
+}

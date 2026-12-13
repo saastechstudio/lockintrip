@@ -11,13 +11,14 @@ const chapters: Record<string, string> = {
   trap: "01 · Le piège",
   revelation: "02 · La révélation",
   science: "03 · La science",
-  experiences: "04 · Les expériences",
-  days: "05 · Les 10 jours",
-  network: "06 · Le réseau",
-  movement: "07 · Le mouvement",
-  transformation: "08 · Transformation",
-  offer: "09 · L'offre",
-  final: "10 · La décision",
+  method: "04 · La méthode",
+  experiences: "05 · Les expériences",
+  days: "06 · Les 10 jours",
+  network: "07 · Le réseau",
+  movement: "08 · Le mouvement",
+  transformation: "09 · Transformation",
+  offer: "10 · L'offre",
+  final: "11 · La décision",
 };
 
 export function LockinHeader() {

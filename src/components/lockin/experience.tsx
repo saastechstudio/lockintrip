@@ -4,11 +4,12 @@ import dynamic from "next/dynamic";
 import { LockinSmoothScroll } from "./scroll/smooth-scroll";
 import { LockinHeader } from "./ui/header";
 import { LockinFooter } from "./ui/footer";
-import { Cursor } from "./ui/cursor";
+import { Intro } from "./sections/intro";
 import { Hero } from "./sections/hero";
 import { Trap } from "./sections/trap";
 import { Revelation } from "./sections/revelation";
 import { Science } from "./sections/science";
+import { Method } from "./sections/method";
 import { Experiences } from "./sections/experiences";
 import { Days } from "./sections/days";
 import { Network } from "./sections/network";
@@ -27,14 +28,15 @@ export function LockinExperience() {
       <a href="#piege" className="lk-skip">
         Aller au contenu
       </a>
+      <Intro />
       <WorldCanvas />
-      <div className="lk-grain" aria-hidden />
       <LockinHeader />
       <main>
         <Hero />
         <Trap />
         <Revelation />
         <Science />
+        <Method />
         <Experiences />
         <Days />
         <Network />
@@ -44,7 +46,6 @@ export function LockinExperience() {
         <FinalCta />
       </main>
       <LockinFooter />
-      <Cursor />
       <LockinSmoothScroll />
     </div>
   );
