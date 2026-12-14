@@ -85,7 +85,8 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: "db_error" }, 500, headers);
   }
 
-  const site = Deno.env.get("SITE_URL") ?? origin;
+  // Retour sur le site d'où vient le client (origine déjà vérifiée ci-dessus).
+  const site = origin;
   try {
     const checkout = await client.checkout.sessions.create({
       mode: "payment",

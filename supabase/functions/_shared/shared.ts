@@ -35,7 +35,7 @@ export function db() {
 
 const DEFAULT_ORIGINS = ["http://localhost:3000", "http://localhost:3100"];
 
-/** Origines autorisées : SITE_URL + ALLOWED_ORIGINS (séparées par des virgules) + déploiements Vercel du projet. */
+/** Origines autorisées : SITE_URL + ALLOWED_ORIGINS (séparées par des virgules) + déploiements Vercel / Render / Railway du projet. */
 export function allowedOrigin(req: Request): string | null {
   const origin = req.headers.get("origin");
   if (!origin) return null;
@@ -47,6 +47,7 @@ export function allowedOrigin(req: Request): string | null {
   if (list.includes(origin)) return origin;
   if (/^https:\/\/lockintrip[a-z0-9-]*\.vercel\.app$/.test(origin)) return origin;
   if (/^https:\/\/lockintrip[a-z0-9-]*\.onrender\.com$/.test(origin)) return origin;
+  if (/^https:\/\/lockintrip[a-z0-9-]*\.up\.railway\.app$/.test(origin)) return origin;
   return null;
 }
 
