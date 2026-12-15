@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { Footprints, Repeat, Salad, Zap, type LucideIcon } from "lucide-react";
 import { lockin } from "@/content/lockin";
 import { gsap } from "../scroll/gsap";
 import { useChapter } from "../scroll/use-chapter";
@@ -11,12 +13,12 @@ import { Split } from "../ui/split";
 
 const { hero } = lockin;
 
-/** Barres de l'égaliseur : hauteurs et rythmes figés pour un rendu identique serveur / client. */
-const bars = Array.from({ length: 48 }, (_, i) => ({
-  h: 0.25 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.31)) * 0.75,
-  d: -((i * 137) % 1000) / 1000,
-  s: 0.9 + ((i * 53) % 7) / 10,
-}));
+const icons: Record<(typeof hero.featured.points)[number]["icon"], LucideIcon> = {
+  move: Footprints,
+  food: Salad,
+  habits: Repeat,
+  energy: Zap,
+};
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -29,7 +31,6 @@ export function Hero() {
     let stopWaiting = () => {};
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el);
-      const quote = q("[data-quote]")[0] as HTMLElement;
 
       if (reduce) {
         world.intro = 1;
@@ -37,39 +38,32 @@ export function Hero() {
         return;
       }
 
-      // Pour l'intro, la citation part du centre exact de l'écran.
-      const r = quote.getBoundingClientRect();
-      const toCenter = innerHeight / 2 - (r.top + r.height / 2);
       gsap.set(q("[data-intro]"), { autoAlpha: 0 });
-      gsap.set(quote, { autoAlpha: 1, y: toCenter, scale: 1.18 });
-      gsap.set(q("[data-quote] .lk-word"), { yPercent: 110, opacity: 0, filter: "blur(10px)" });
+      gsap.set(q(".lk-hero__title .lk-word"), { yPercent: 110 });
       document.documentElement.classList.add("lk-ready");
 
       // Démarre quand l'introduction a levé ses rideaux.
-      const tl = gsap.timeline({ paused: true, delay: 0.15, defaults: { ease: "expo.out" } });
+      const tl = gsap.timeline({ paused: true, delay: 0.1, defaults: { ease: "expo.out" } });
       stopWaiting = onIntroDone(() => tl.play());
-      tl.to(world, { intro: 1, duration: 5.2, ease: "power2.inOut" }, 0)
-        .to(q("[data-quote] .lk-word"), { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 1.4, stagger: 0.11 }, 0.2)
-        .to(quote, { y: 0, scale: 1, duration: 1.6, ease: "expo.inOut" }, 2.9)
-        .fromTo(
-          q(".lk-hero__title"),
-          { autoAlpha: 0, y: 70, clipPath: "inset(0% 0% 100% 0%)", letterSpacing: "0.14em", filter: "blur(16px)" },
-          { autoAlpha: 1, y: 0, clipPath: "inset(0% 0% -15% 0%)", letterSpacing: "-0.055em", filter: "blur(0px)", duration: 2.2, ease: "expo.out" },
-          3.2,
-        )
-        .fromTo(q(".lk-hero__sub"), { autoAlpha: 0, letterSpacing: "0.9em" }, { autoAlpha: 1, letterSpacing: "0.32em", duration: 2 }, 3.9)
-        .fromTo(q(".lk-hero__insight span"), { autoAlpha: 0, y: 18, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.2, stagger: 0.5 }, 4.3)
-        .fromTo(q(".lk-hero__cta"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 5.2)
-        .fromTo(q(".lk-hero__wave, .lk-hero__hint"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, stagger: 0.2 }, 5.6);
+      tl.to(world, { intro: 1, duration: 4.2, ease: "power2.inOut" }, 0)
+        .fromTo(q(".lk-hero__eyebrow"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1 }, 0.1)
+        .set(q(".lk-hero__title"), { autoAlpha: 1 }, 0.2)
+        .to(q(".lk-hero__title .lk-word"), { yPercent: 0, duration: 1.3, stagger: 0.07 }, 0.2)
+        .fromTo(q(".lk-hero__lead"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.8)
+        .fromTo(q(".lk-hero__card"), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4 }, 1)
+        .fromTo(q(".lk-hero__point"), { autoAlpha: 0, x: -14 }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.1 }, 1.4)
+        .fromTo(q(".lk-hero__cta"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 1.2)
+        .fromTo(q(".lk-hero__promise"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 1.7)
+        .fromTo(q(".lk-hero__hint"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, 2.2);
 
-      // En quittant le prologue : le titre fonce vers le spectateur et se dissout.
+      // En quittant le prologue : le contenu s'éloigne et se dissout (seulement en fin de section,
+      // pour que la carte reste nette sur mobile où le hero dépasse l'écran).
       gsap.to(content.current, {
-        scale: 1.35,
-        yPercent: -8,
+        scale: 1.12,
+        yPercent: -6,
         opacity: 0,
-        filter: "blur(12px)",
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
+        scrollTrigger: { trigger: el, start: "bottom 65%", end: "bottom top", scrub: true },
       });
     }, el);
     return () => {
@@ -79,46 +73,71 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} id="top" className="lk-hero relative flex h-[100svh] min-h-[640px] items-center justify-center overflow-hidden">
-      <div className="lk-hero__beams" aria-hidden />
+    <section
+      ref={root}
+      id="top"
+      aria-labelledby="hero-titre"
+      className="lk-hero relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-28 md:pb-28 md:pt-32"
+    >
       <div className="lk-hero__horizon" aria-hidden />
 
-      <div ref={content} className="relative z-10 flex flex-col items-center px-6 text-center will-change-transform">
-        <p data-quote data-intro className="lk-hero__quote">
-          <Split text={hero.quote} />
-        </p>
+      <div
+        ref={content}
+        className="relative z-10 mx-auto grid w-full max-w-[1240px] items-center gap-12 px-6 will-change-transform md:px-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16"
+      >
+        <div className="flex flex-col items-start text-left">
+          <p data-intro className="lk-hero__eyebrow">
+            {hero.eyebrow}
+          </p>
 
-        <h1 className="mt-8 md:mt-12">
-          <span data-intro className="lk-hero__title lk-metal">
-            {hero.title}
-          </span>
-          <span data-intro className="lk-hero__sub mt-5 block md:mt-7">
+          <h1 id="hero-titre" data-intro className="lk-hero__title mt-6">
+            {hero.title.map((line) => (
+              <Split key={line} text={line} className="block" />
+            ))}
+          </h1>
+
+          <p data-intro className="lk-hero__lead mt-7">
             {hero.subtitle}
-          </span>
-        </h1>
+          </p>
 
-        <p className="lk-hero__insight mt-8 md:mt-10">
-          <span data-intro>{hero.insight[0]}</span>
-          <span data-intro className="text-white">
-            {hero.insight[1]}
-          </span>
-        </p>
+          <div data-intro className="lk-hero__cta mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+            <MagneticButton href={lockin.bookingHref} size="lg">
+              <LockIcon className="h-4 w-4" />
+              <span>{hero.cta}</span>
+            </MagneticButton>
+            <Link href={hero.ctaSecondary.href} className="lk-hero__secondary">
+              {hero.ctaSecondary.label}
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
 
-        <div data-intro className="lk-hero__cta mt-9 md:mt-11">
-          <MagneticButton href={lockin.bookingHref} size="xl">
-            <LockIcon className="h-5 w-5" />
-            <span>
-              Je me <strong className="font-black">LOCK IN</strong>
-            </span>
-          </MagneticButton>
+          <p data-intro className="lk-hero__promise mt-7">
+            {hero.promise}
+          </p>
         </div>
+
+        <article data-intro className="lk-hero__card" aria-labelledby="hero-experience">
+          <p className="lk-hero__card-label">{hero.featured.label}</p>
+          <p className="lk-hero__badge mt-4">{hero.featured.badge}</p>
+          <h2 id="hero-experience" className="lk-hero__card-title mt-5">
+            {hero.featured.title}
+          </h2>
+          <ul className="mt-7 grid gap-3">
+            {hero.featured.points.map((p) => {
+              const Icon = icons[p.icon];
+              return (
+                <li key={p.text} className="lk-hero__point">
+                  <span className="lk-hero__point-icon" aria-hidden>
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+                  </span>
+                  {p.text}
+                </li>
+              );
+            })}
+          </ul>
+        </article>
       </div>
 
-      <div data-intro className="lk-hero__wave" aria-hidden>
-        {bars.map((b, i) => (
-          <i key={i} style={{ "--h": b.h, animationDelay: `${b.d * 1.6}s`, animationDuration: `${1.6 * b.s}s` } as React.CSSProperties} />
-        ))}
-      </div>
       <p data-intro className="lk-hero__hint">
         <span className="lk-hero__hint-line" aria-hidden />
         {hero.scrollHint}

@@ -17,11 +17,24 @@ export const lockin = {
   },
 
   hero: {
-    quote: "Dans 10 ans, ta vie sera le résultat des décisions que tu prends aujourd'hui.",
-    title: "LOCKIN TRIP",
-    subtitle: "10 jours pour changer de trajectoire",
-    insight: ["Les gens pensent qu'ils manquent de motivation.", "En réalité, ils manquent d'environnement."],
-    cta: "Je me LOCK IN",
+    eyebrow: "LOCKIN TRIP · Immersions transformationnelles",
+    title: ["Passe à l'action.", "Obtiens des résultats."],
+    subtitle:
+      "Lockin Trip organise des immersions intensives conçues pour t'aider à atteindre un objectif concret. Que ce soit perdre du poids, retrouver une routine saine ou transformer tes habitudes, nous créons l'environnement idéal pour rester concentré sur ce qui compte vraiment.",
+    featured: {
+      label: "Première expérience",
+      badge: "Session Avril • Asie • 10 jours",
+      title: "Perte de poids & retour à une vie saine",
+      points: [
+        { icon: "move", text: "Bouger plus" },
+        { icon: "food", text: "Manger mieux sans frustration" },
+        { icon: "habits", text: "Créer des habitudes durables" },
+        { icon: "energy", text: "Retrouver énergie et confiance" },
+      ],
+    },
+    cta: "Réserver ma place",
+    ctaSecondary: { label: "Découvrir le programme", href: "#dix-jours" },
+    promise: "Pendant 10 jours, ton seul objectif est d'avancer.",
     scrollHint: "Fais défiler. Ta vie actuelle t'attend.",
   },
 

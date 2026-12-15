@@ -4,9 +4,9 @@ import { site } from "@/content/site";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { LockinExperience } from "@/components/lockin/experience";
 
-const title = `${site.name} — 10 jours pour changer de trajectoire`;
+const title = `${site.name} — Passe à l'action. Obtiens des résultats.`;
 const description =
-  "Tu n'as pas besoin de plus d'informations. Tu as besoin du bon environnement. 10 jours d'immersion en Thaïlande, au Vietnam, à Bali ou en Malaisie avec une communauté de personnes ambitieuses : mental, santé, discipline, business, finance, liberté.";
+  "Lockin Trip organise des immersions intensives de 10 jours pour atteindre un objectif concret : perdre du poids, retrouver une routine saine, transformer tes habitudes. Première session en avril, en Asie.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

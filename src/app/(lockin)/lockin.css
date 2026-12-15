@@ -2014,3 +2014,117 @@ html.lk-intro-on body { overflow: hidden; }
 .lk-intro__lines .lk-mask { display: block; }
 .lk-intro__pillar { font-size: clamp(2.6rem, 12vw, 13rem); }
 .lk-intro__lock { width: clamp(6rem, 13vw, 11rem); }
+
+/* ───────── Hero : promesse orientée résultats ───────── */
+
+.lk-hero__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgb(var(--lk-fg-rgb) / 0.8);
+}
+.lk-hero .lk-hero__title {
+  display: block;
+  font-family: var(--font-fraunces), serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4.7vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: rgb(var(--lk-fg-rgb));
+  text-wrap: balance;
+}
+.lk-hero__title > span + span { color: var(--lk-green-ink); }
+.lk-hero__lead {
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgb(var(--lk-fg-rgb) / 0.88);
+}
+.lk-hero__secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.55rem;
+  padding: 0 1.4rem;
+  border: 1.5px solid rgb(var(--lk-fg-rgb) / 0.6);
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--lk-fg-rgb));
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.lk-hero__secondary span { transition: transform 0.3s var(--lk-ease); }
+.lk-hero__secondary:hover { background: rgb(var(--lk-fg-rgb)); color: var(--lk-bg); border-color: transparent; }
+.lk-hero__secondary:hover span { transform: translateX(4px); }
+.lk-hero__secondary:focus-visible { outline: 2px solid rgb(var(--lk-fg-rgb)); outline-offset: 3px; }
+.lk-hero__promise {
+  font-family: var(--font-fraunces), serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  color: rgb(var(--lk-fg-rgb));
+  padding-left: 1rem;
+  border-left: 2px solid var(--lk-green-ink);
+}
+
+/* Carte de la première expérience : aplat crème, encre verte. */
+.lk-hero__card {
+  background: var(--lk-cream);
+  color: var(--lk-green-ink);
+  border-radius: 0.9rem;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+}
+.lk-hero__card-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--lk-red);
+}
+.lk-hero__badge {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--lk-green-ink);
+  color: var(--lk-cream);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.lk-hero__card-title {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.lk-hero__point {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(14 33 23 / 0.14);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.lk-hero__point-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background: var(--lk-red);
+  color: var(--lk-cream);
+}
+.lk-hero__title .lk-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+@media (max-width: 639px) {
+  .lk-hero__eyebrow { letter-spacing: 0.18em; font-size: 0.66rem; }
+  .lk-hero__cta { flex-direction: column; align-items: stretch; width: 100%; }
+  .lk-hero__cta > span, .lk-hero__cta .lk-btn, .lk-hero__secondary { width: 100%; justify-content: center; }
+}
+@media (max-width: 767px) { .lk-hero__hint { display: none; } }
