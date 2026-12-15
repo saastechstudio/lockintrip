@@ -1,14 +1,20 @@
 /**
- * Sessions de l'édition. Mettez à jour `taken` à chaque réservation confirmée :
+ * Session de l'édition. Mettez à jour `taken` à chaque réservation confirmée :
  * le compteur du site se met à jour automatiquement.
+ * Dès que les dates sont fixées, renseignez `start` / `end` (ISO yyyy-mm-dd) :
+ * le site et la frise d'avril les afficheront automatiquement.
  */
-export type SessionId = "s1" | "s2" | "s3";
+import { formatDay } from "@/lib/utils";
+
+export type SessionId = "s1";
 
 export type Session = {
   id: SessionId;
   label: string;
-  start: string; // ISO yyyy-mm-dd
-  end: string;
+  /** Période annoncée tant que les dates exactes ne sont pas fixées. */
+  period: string;
+  start?: string; // ISO yyyy-mm-dd
+  end?: string;
   capacity: number;
   /** Inscriptions réelles (paiements confirmés). */
   taken: number;
@@ -19,10 +25,13 @@ export type Session = {
 export const editionYear = 2027;
 
 export const sessions: Session[] = [
-  { id: "s1", label: "Session 1", start: "2027-03-14", end: "2027-03-21", capacity: 20, taken: 0, displayFloor: 8 },
-  { id: "s2", label: "Session 2", start: "2027-03-21", end: "2027-03-28", capacity: 20, taken: 0, displayFloor: 4 },
-  { id: "s3", label: "Session 3", start: "2027-03-28", end: "2027-04-04", capacity: 20, taken: 0, displayFloor: 3 },
+  { id: "s1", label: "Session Avril", period: "Avril 2027", capacity: 20, taken: 0, displayFloor: 8 },
 ];
+
+/** « 4 avril → 13 avril » si les dates sont fixées, sinon « Avril 2027 · dates à venir ». */
+export function sessionDates(s: Pick<Session, "period" | "start" | "end">) {
+  return s.start && s.end ? `${formatDay(s.start)} → ${formatDay(s.end)}` : `${s.period} · dates à venir`;
+}
 
 export const totalCapacity = sessions.reduce((n, s) => n + s.capacity, 0);
 export const totalTaken = sessions.reduce((n, s) => n + s.taken, 0);

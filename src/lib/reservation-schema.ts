@@ -15,7 +15,7 @@ export const profiles = [
 
 export const reservationSchema = z.object({
   offer: z.enum(["explorer"], { message: "Choisis une formule." }),
-  session: z.enum(["s1", "s2", "s3"], { message: "Choisis une session." }),
+  session: z.enum(["s1"], { message: "Choisis une session." }),
   firstName: z.string().trim().min(2, "Indique ton prénom.").max(60),
   lastName: z.string().trim().min(2, "Indique ton nom.").max(60),
   email: z.email("Adresse e-mail invalide.").max(120),

@@ -8,7 +8,7 @@ export const site = {
   locale: "fr_FR",
   email: "contact@lockintrip.com",
   whatsapp: { display: "+33 6 52 57 76 96", href: "https://wa.me/33652577696" },
-  edition: "Édition fondatrice · Phuket 2027",
+  edition: "Édition fondatrice · Avril 2027",
   social: {
     instagram: "https://www.instagram.com/lockintrip",
     linkedin: "https://www.linkedin.com/company/lockintrip",

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Check, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getOffer, type OfferId } from "@/content/offers";
-import { editionYear, sessions } from "@/content/sessions";
+import { sessionDates, sessions } from "@/content/sessions";
 import { site } from "@/content/site";
 import { functionUrl, supabaseHeaders } from "@/lib/supabase-public";
-import { formatDay, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Confirmation", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -51,7 +51,7 @@ export default async function ConfirmationPage({ searchParams }: { searchParams:
           </h1>
           {offer && session && (
             <p className="mt-5 text-ink-soft">
-              {offer.name} · {session.label} · {formatDay(session.start)} → {formatDay(session.end)} {editionYear} ·{" "}
+              {offer.name} · {session.label} · {sessionDates(session)} ·{" "}
               {formatPrice(offer.price)}
             </p>
           )}

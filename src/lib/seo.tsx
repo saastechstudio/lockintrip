@@ -18,7 +18,7 @@ export function organizationJsonLd() {
 }
 
 export function eventsJsonLd(sessions: Session[]) {
-  return sessions.map((s) => {
+  return sessions.filter((s) => s.start && s.end).map((s) => {
     const { remaining, full } = sessionOccupancy(s);
     return {
       "@context": "https://schema.org",

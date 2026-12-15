@@ -316,3 +316,66 @@ html.lenis, html.lenis body { height: auto; }
 .gauge-fill { background: #f4e8d4; box-shadow: none; }
 .gauge-dot { background: #f4e8d4; border-color: #1a3326; box-shadow: none; }
 .hairline { background: color-mix(in oklab, var(--color-ink) 25%, transparent); }
+
+/* ───────── Frise d'avril (session unique, dates à venir) ───────── */
+.lk-strip { --strip-acc: currentColor; container-type: inline-size; }
+.lk-strip__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.lk-strip__head span + span { opacity: 0.65; }
+.lk-strip__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  margin-top: 0.6rem;
+  height: 2.4rem;
+}
+.lk-strip__day {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.25rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 0.55rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.lk-strip__day:first-child { border-left-color: transparent; }
+.lk-strip__band {
+  --from: 0;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  left: calc(var(--from) * 100% / 30);
+  border: 2px solid var(--strip-acc);
+  background: color-mix(in srgb, var(--strip-acc) 16%, transparent);
+  border-radius: 3px;
+  animation: lk-strip-drift 14s steps(21, jump-none) infinite alternate;
+}
+.lk-strip__band span {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.3rem;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--strip-acc);
+}
+.lk-strip__band--fixed { animation: none; }
+@keyframes lk-strip-drift {
+  from { left: 0%; }
+  to { left: calc(200% / 3); }
+}
+@container (max-width: 460px) {
+  .lk-strip__day { font-size: 0; }
+  .lk-strip__day:is(:nth-child(1), :nth-child(10), :nth-child(20), :nth-child(30)) { font-size: 0.55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-strip__band { animation: none; left: calc(100% / 3); border-style: dashed; }
+}

@@ -14,7 +14,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Quel niveau est nécessaire pour participer ?",
-        a: "Aucun prérequis. Tu as besoin d'un objectif — même encore flou — et de l'envie de t'engager pendant une semaine. L'entretien d'entrée sert justement à clarifier ce que tu veux accomplir et à adapter ton parcours.",
+        a: "Aucun prérequis. Tu as besoin d'un objectif — même encore flou — et de l'envie de t'engager pendant 10 jours. L'entretien d'entrée sert justement à clarifier ce que tu veux accomplir et à adapter ton parcours.",
       },
       {
         q: "Faut-il être sportif ?",
@@ -35,7 +35,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Suis-je accompagné pendant le séjour ?",
-        a: "Oui. Chaque session réunit 20 personnes, ce qui permet un vrai suivi personnalisé de chaque participant. Tu es encadré et accompagné à chaque étape du séjour, en dehors des temps libres.",
+        a: "Oui. La session réunit 20 personnes, ce qui permet un vrai suivi personnalisé de chaque participant. Tu es encadré et accompagné à chaque étape du séjour, en dehors des temps libres.",
       },
       {
         q: "L'assurance voyage est-elle incluse ?",
@@ -59,7 +59,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Comment se déroule l'hébergement ?",
-        a: "Les participants d'une session logent dans le même hôtel, en chambre partagée, pendant 6 nuits (7 jours sur place). Le petit-déjeuner est servi à l'hôtel.",
+        a: "Les participants logent dans le même hôtel, en chambre partagée, pendant les 10 jours du séjour. Le petit-déjeuner est servi à l'hôtel.",
       },
       {
         q: "Que contient le plan d'action personnalisé ?",
@@ -76,7 +76,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Comment se passe la réservation ?",
-        a: "Tu choisis ta session, tu remplis tes informations en deux minutes, puis tu règles ta place en ligne. Tu reçois immédiatement ta confirmation et ta facture, puis l'invitation au groupe privé avant le séjour.",
+        a: "Tu remplis tes informations en deux minutes, puis tu règles ta place en ligne. Tu reçois immédiatement ta confirmation et ta facture, puis l'invitation au groupe privé avant le séjour.",
       },
       {
         q: "Mon entreprise peut-elle prendre en charge le séjour ?",
@@ -84,7 +84,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Et si je dois annuler ?",
-        a: "Un report sur une autre session ou une édition suivante est possible selon les disponibilités. Les conditions détaillées figurent dans les CGV ; une assurance annulation est recommandée.",
+        a: "Un report sur une édition suivante est possible selon les disponibilités. Les conditions détaillées figurent dans les CGV ; une assurance annulation est recommandée.",
       },
     ],
   },

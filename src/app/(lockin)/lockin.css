@@ -2128,3 +2128,4 @@ html.lk-intro-on body { overflow: hidden; }
   .lk-hero__cta > span, .lk-hero__cta .lk-btn, .lk-hero__secondary { width: 100%; justify-content: center; }
 }
 @media (max-width: 767px) { .lk-hero__hint { display: none; } }
+.lk-hero__strip { --strip-acc: var(--lk-red); }

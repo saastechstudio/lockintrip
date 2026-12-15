@@ -5,11 +5,11 @@ import { CountUp } from "@/components/motion/count-up";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { startingPrice } from "@/content/offers";
-import { editionYear, type Session } from "@/content/sessions";
+import { editionYear, sessionDates, type Session } from "@/content/sessions";
 import { site } from "@/content/site";
 import { founderPricing, testimonials } from "@/content/story";
 import { editionOccupancy, sessionOccupancy } from "@/lib/occupancy";
-import { cn, formatDay, formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
 /**
@@ -108,11 +108,9 @@ export function Edition({ sessions }: { sessions: Session[] }) {
                     </span>
                   </div>
                   <p className="font-display mt-8 text-[2rem] font-light leading-tight">
-                    {formatDay(s.start)}
-                    <span className="mx-3 text-concrete">→</span>
-                    {formatDay(s.end)}
+                    {sessionDates(s)}
                   </p>
-                  <p className="mt-1 text-sm text-muted">{editionYear} · 7 jours · 6 nuits · Phuket</p>
+                  <p className="mt-1 text-sm text-muted">10 jours · Asie</p>
 
                   <div className="mt-8">
                     <div className="flex justify-between text-sm">

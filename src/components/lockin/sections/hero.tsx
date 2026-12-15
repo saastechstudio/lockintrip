@@ -10,6 +10,7 @@ import { onIntroDone, world } from "../world/store";
 import { MagneticButton } from "../ui/magnetic-button";
 import { LockIcon } from "../ui/lock-icon";
 import { Split } from "../ui/split";
+import { SessionStrip } from "@/components/ui/session-strip";
 
 const { hero } = lockin;
 
@@ -122,6 +123,7 @@ export function Hero() {
           <h2 id="hero-experience" className="lk-hero__card-title mt-5">
             {hero.featured.title}
           </h2>
+          <SessionStrip className="lk-hero__strip mt-6" />
           <ul className="mt-7 grid gap-3">
             {hero.featured.points.map((p) => {
               const Icon = icons[p.icon];

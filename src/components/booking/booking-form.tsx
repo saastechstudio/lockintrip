@@ -10,23 +10,24 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { offers, type OfferId } from "@/content/offers";
-import type { Session, SessionId } from "@/content/sessions";
+import { sessionDates, type Session, type SessionId } from "@/content/sessions";
 import { site } from "@/content/site";
 import { sessionOccupancy } from "@/lib/occupancy";
 import { functionUrl, supabaseHeaders } from "@/lib/supabase-public";
 import { profiles, reservationSchema, type ReservationInput } from "@/lib/reservation-schema";
-import { cn, formatDay, formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
+import { SessionStrip } from "@/components/ui/session-strip";
 
 type FormValues = Omit<ReservationInput, "consent" | "profile"> & { consent: boolean; profile: ReservationInput["profile"] | "" };
 
 const steps = [
-  "Tu choisis ta session.",
+  "Tu réserves ta place pour avril.",
   "Tu règles ta place sur la page sécurisée Stripe.",
   "Tu reçois ta confirmation et ta facture par e-mail.",
 ];
 
 const errorMessages: Record<string, string> = {
-  session_full: "Cette session vient d'être complétée. Choisis une autre session.",
+  session_full: "La session d'avril vient d'être complétée. Écris-nous pour rejoindre la liste d'attente.",
   not_configured: `Le paiement en ligne ouvre très bientôt. Écris-nous sur WhatsApp (${site.whatsapp.display}) ou à ${site.email} pour réserver dès maintenant.`,
   invalid_payload: "Certaines informations sont invalides. Vérifie le formulaire.",
   default: `Le paiement n'a pas pu démarrer. Réessaie, ou écris-nous à ${site.email}.`,
@@ -124,25 +125,20 @@ export function BookingForm({
 
         <fieldset>
           <legend className="font-display text-2xl font-light text-ink">2. Ta session</legend>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3" role="radiogroup">
-            {sessions.map((s) => {
-              const { remaining: left } = sessionOccupancy(s);
-              return (
-                <ChoiceCard
-                  key={s.id}
-                  checked={sessionId === s.id}
-                  disabled={left <= 0}
-                  onSelect={() => setValue("session", s.id, { shouldValidate: true })}
-                >
+          {sessions.map((s) => {
+            const { remaining: left } = sessionOccupancy(s);
+            return (
+              <div key={s.id} className="mt-6 rounded-[12px] border-2 border-ivory p-6 md:p-7">
+                <div className="flex items-baseline justify-between gap-4">
                   <span className="eyebrow text-accent">{s.label}</span>
-                  <span className="font-display mt-2 block text-lg leading-tight text-ink">
-                    {formatDay(s.start)} → {formatDay(s.end)}
-                  </span>
-                  <span className="mt-1 block text-xs text-muted">{left > 0 ? `${left} places disponibles` : "Complet"}</span>
-                </ChoiceCard>
-              );
-            })}
-          </div>
+                  <span className="text-xs text-muted">{left > 0 ? `${left} places disponibles` : "Complet"}</span>
+                </div>
+                <p className="font-display mt-3 text-2xl leading-tight text-ink">10 jours en Asie. Une seule session.</p>
+                <p className="mt-1 text-sm text-muted">Les dates exactes d&apos;avril te seront communiquées dès qu&apos;elles sont fixées.</p>
+                <SessionStrip className="mt-6 text-ink" />
+              </div>
+            );
+          })}
           <input type="hidden" {...register("session")} />
           <FieldError message={errors.session?.message} />
         </fieldset>
@@ -217,7 +213,7 @@ export function BookingForm({
               <motion.div key={`${offer.id}-${session.id}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
                 <p className="font-display mt-5 text-3xl font-light">{offer.name}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {session.label} · {formatDay(session.start)} → {formatDay(session.end)} · Phuket
+                  {session.label} · {sessionDates(session)} · Asie
                 </p>
                 <p className="font-display mt-8 text-6xl font-normal tracking-[-0.03em] text-accent">{formatPrice(offer.price)}</p>
                 <p className="mt-1 text-xs text-muted">TTC par personne · facture envoyée par e-mail</p>
