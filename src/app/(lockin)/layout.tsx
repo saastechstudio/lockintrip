@@ -2,7 +2,7 @@ import type { Viewport } from "next";
 import "./lockin.css";
 
 export const viewport: Viewport = {
-  themeColor: "#d2401c",
+  themeColor: "#f6efe2",
   colorScheme: "dark",
 };
 

@@ -50,8 +50,8 @@ function buildNetwork() {
 }
 
 // Crème = influence qui pousse, rouge-orange = influence qui freine (fond vert).
-const GOLD = [244, 232, 212];
-const COLD = [210, 64, 28];
+const GOLD = [246, 239, 226];
+const COLD = [226, 88, 43];
 const mixColor = (v: number, alpha: number) => {
   const t = (v + 1) / 2;
   const c = COLD.map((c0, i) => Math.round(c0 + (GOLD[i] - c0) * t));
@@ -179,7 +179,7 @@ export function InfluenceNetwork({ mode, onYou }: { mode: Mode; onYou?: (v: numb
         ctx.arc(x, y, r * (you ? 1 + 0.06 * Math.sin(time / 300) : 1), 0, Math.PI * 2);
         ctx.fill();
         if (you) {
-          ctx.fillStyle = "#0e2117";
+          ctx.fillStyle = "#0f2a1d";
           ctx.font = "600 8px Inter, system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";

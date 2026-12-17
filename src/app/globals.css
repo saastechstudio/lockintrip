@@ -6,21 +6,21 @@
  */
 @theme {
   /* Palette LOCKIN : rouge-orange, crème, vert bouteille (les anciens noms sont gardés). */
-  --color-ivory: #f4e8d4;
-  --color-pierre: #f4e8d4;
+  --color-ivory: #f6efe2;
+  --color-pierre: #f6efe2;
   --color-pierre-soft: #f9f1e4;
   --color-concrete: #8a8174;
   --color-concrete-deep: #5f584e;
-  --color-bordeaux: #d2401c;
-  --color-bordeaux-light: #b8361a;
-  --color-bordeaux-deep: #1a3326;
-  --color-terracotta: #d2401c;
-  --color-ruby-deep: #0e2117;
-  --color-accent: #d2401c;
-  --color-btn: #1a3326;
-  --color-btn-hover: #0e2117;
-  --color-on-btn: #f4e8d4;
-  --color-ink: #0e2117;
+  --color-bordeaux: #e2582b;
+  --color-bordeaux-light: #c94a22;
+  --color-bordeaux-deep: #1b4332;
+  --color-terracotta: #e2582b;
+  --color-ruby-deep: #0f2a1d;
+  --color-accent: #e2582b;
+  --color-btn: #1b4332;
+  --color-btn-hover: #0f2a1d;
+  --color-on-btn: #f6efe2;
+  --color-ink: #0f2a1d;
   --color-ink-soft: #243b2f;
   --color-muted: #4d5a51;
 
@@ -43,15 +43,15 @@
 
   /* Fond rouge-orange : texte crème, boutons vert bouteille. Les aplats crème (.bg-ivory) repassent en encre verte. */
   body {
-    --color-ink: #f4e8d4;
+    --color-ink: #f6efe2;
     --color-ink-soft: #f8eee0;
     --color-muted: #f6e2cc;
     --color-concrete: #f1d6bf;
     --color-concrete-deep: #f4dfca;
-    --color-accent: #f4e8d4;
-    --color-btn: #1a3326;
-    --color-btn-hover: #0e2117;
-    --color-on-btn: #f4e8d4;
+    --color-accent: #f6efe2;
+    --color-btn: #1b4332;
+    --color-btn-hover: #0f2a1d;
+    --color-on-btn: #f6efe2;
     background: var(--color-bordeaux);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -62,20 +62,20 @@
   }
 
   .bg-ivory {
-    --color-ink: #0e2117;
+    --color-ink: #0f2a1d;
     --color-ink-soft: #243b2f;
     --color-muted: #4d5a51;
     --color-concrete: #8a8174;
     --color-concrete-deep: #5f584e;
-    --color-accent: #b8361a;
-    --color-btn: #1a3326;
-    --color-btn-hover: #0e2117;
-    --color-on-btn: #f4e8d4;
+    --color-accent: #c94a22;
+    --color-btn: #1b4332;
+    --color-btn-hover: #0f2a1d;
+    --color-on-btn: #f6efe2;
   }
 
   ::selection {
-    background: #1a3326;
-    color: #f4e8d4;
+    background: #1b4332;
+    color: #f6efe2;
   }
 
   :focus-visible {
@@ -291,7 +291,7 @@ html.lenis, html.lenis body { height: auto; }
 .card-lux {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #1a3326;
+  background: #1b4332;
   border: 0;
   box-shadow: none;
 }
@@ -313,8 +313,8 @@ html.lenis, html.lenis body { height: auto; }
   box-shadow: none;
 }
 .glass-frame { border: 0; box-shadow: none; }
-.gauge-fill { background: #f4e8d4; box-shadow: none; }
-.gauge-dot { background: #f4e8d4; border-color: #1a3326; box-shadow: none; }
+.gauge-fill { background: #f6efe2; box-shadow: none; }
+.gauge-dot { background: #f6efe2; border-color: #1b4332; box-shadow: none; }
 .hairline { background: color-mix(in oklab, var(--color-ink) 25%, transparent); }
 
 /* ───────── Frise d'avril (session unique, dates à venir) ───────── */

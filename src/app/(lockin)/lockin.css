@@ -5,19 +5,24 @@
  * (voir « Thème » en fin de fichier).
  */
 
-/* Palette. Les valeurs par chapitre sont recopiées dans world/theme.ts (particules 3D). */
+/* Palette « santé & énergie ». Les valeurs par chapitre sont recopiées dans world/theme.ts (particules 3D).
+ * Trois ambiances alternent au fil du récit :
+ *  - clair  (crème, encre vert forêt, accent orange) : respirer, comprendre ;
+ *  - forêt  (vert profond, texte crème, accent abricot) : se concentrer ;
+ *  - énergie (orange, texte crème, accent vert) : passer à l'action. */
 html:has(.lk-root) {
-  --lk-red: #d2401c;
-  --lk-cream: #f4e8d4;
-  --lk-green: #1a3326;
-  --lk-green-ink: #0e2117;
-  --lk-apricot: #f08a5d;
+  --lk-red: #e2582b;
+  --lk-cream: #f6efe2;
+  --lk-green: #1b4332;
+  --lk-green-ink: #0f2a1d;
+  --lk-apricot: #f4a261;
+  --lk-sage: #e3ead8;
 
-  /* Chapitre courant (par défaut : fond rouge-orange). */
+  /* Ambiance énergie (par défaut). */
   --lk-bg: var(--lk-red);
-  --lk-fg-rgb: 244 232 212;
+  --lk-fg-rgb: 246 239 226;
   --lk-acc: var(--lk-green-ink);
-  --lk-acc-rgb: 14 33 23;
+  --lk-acc-rgb: 15 42 29;
   --lk-surface: var(--lk-green);
   --lk-on-acc: var(--lk-cream);
   /* Tailwind (text-white/…) suit la couleur de texte du chapitre. */
@@ -25,22 +30,28 @@ html:has(.lk-root) {
   --color-black: var(--lk-green-ink);
   transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* Ambiance forêt. */
 html:has(.lk-root)[data-chapter="trap"],
-html:has(.lk-root)[data-chapter="science"],
+html:has(.lk-root)[data-chapter="method"],
 html:has(.lk-root)[data-chapter="network"],
 html:has(.lk-root)[data-chapter="offer"] {
   --lk-bg: var(--lk-green);
   --lk-acc: var(--lk-apricot);
-  --lk-acc-rgb: 240 138 93;
-  --lk-surface: #234332;
+  --lk-acc-rgb: 244 162 97;
+  --lk-surface: #25523e;
   --lk-on-acc: var(--lk-green-ink);
 }
-html:has(.lk-root)[data-chapter="revelation"] {
+/* Ambiance claire (aussi au chargement, avant le premier chapitre). */
+html:has(.lk-root):not([data-chapter]),
+html:has(.lk-root)[data-chapter="hero"],
+html:has(.lk-root)[data-chapter="science"],
+html:has(.lk-root)[data-chapter="days"],
+html:has(.lk-root)[data-chapter="transformation"] {
   --lk-bg: var(--lk-cream);
-  --lk-fg-rgb: 14 33 23;
+  --lk-fg-rgb: 15 42 29;
   --lk-acc: var(--lk-red);
-  --lk-acc-rgb: 210 64 28;
-  --lk-surface: #eadbc2;
+  --lk-acc-rgb: 226 88 43;
+  --lk-surface: var(--lk-sage);
   --lk-on-acc: var(--lk-cream);
 }
 
@@ -1688,8 +1699,16 @@ html:has(.lk-root) {
   color: var(--lk-cream);
   animation: none;
 }
-html:has(.lk-root)[data-chapter="trap"] .lk-btn--gold,
+html:has(.lk-root):not([data-chapter]) .lk-btn--gold,
+html:has(.lk-root)[data-chapter="hero"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="science"] .lk-btn--gold,
+html:has(.lk-root)[data-chapter="days"] .lk-btn--gold,
+html:has(.lk-root)[data-chapter="transformation"] .lk-btn--gold {
+  background: var(--lk-green);
+  color: var(--lk-cream);
+}
+html:has(.lk-root)[data-chapter="trap"] .lk-btn--gold,
+html:has(.lk-root)[data-chapter="method"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="network"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="offer"] .lk-btn--gold {
   background: var(--lk-cream);
@@ -1726,7 +1745,7 @@ html:has(.lk-root)[data-chapter="offer"] .lk-btn--gold {
   );
 }
 .lk-rev__dot { background: var(--lk-acc); }
-.lk-rev__giant { color: var(--lk-red); }
+.lk-rev__giant { color: rgb(var(--lk-fg-rgb)); }
 .lk-wall__word { color: var(--lk-cream); }
 .lk-wall__word::before { color: var(--lk-apricot); }
 .lk-wall__word::after { color: var(--lk-red); }
@@ -2034,7 +2053,7 @@ html.lk-intro-on body { overflow: hidden; }
   color: rgb(var(--lk-fg-rgb));
   text-wrap: balance;
 }
-.lk-hero__title > span + span { color: var(--lk-green-ink); }
+.lk-hero__title > span + span { color: var(--lk-red); }
 .lk-hero__lead {
   max-width: 36rem;
   font-size: clamp(1rem, 1.25vw, 1.15rem);
@@ -2067,13 +2086,13 @@ html.lk-intro-on body { overflow: hidden; }
   font-size: clamp(1.05rem, 1.5vw, 1.3rem);
   color: rgb(var(--lk-fg-rgb));
   padding-left: 1rem;
-  border-left: 2px solid var(--lk-green-ink);
+  border-left: 2px solid var(--lk-red);
 }
 
-/* Carte de la première expérience : aplat crème, encre verte. */
+/* Carte de la première expérience : aplat vert forêt, texte crème. */
 .lk-hero__card {
-  background: var(--lk-cream);
-  color: var(--lk-green-ink);
+  background: var(--lk-green);
+  color: var(--lk-cream);
   border-radius: 0.9rem;
   padding: clamp(1.6rem, 3vw, 2.6rem);
 }
@@ -2082,14 +2101,14 @@ html.lk-intro-on body { overflow: hidden; }
   font-weight: 700;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--lk-red);
+  color: var(--lk-apricot);
 }
 .lk-hero__badge {
   display: inline-block;
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
-  background: var(--lk-green-ink);
-  color: var(--lk-cream);
+  background: var(--lk-cream);
+  color: var(--lk-green-ink);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -2106,7 +2125,7 @@ html.lk-intro-on body { overflow: hidden; }
   align-items: center;
   gap: 0.85rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgb(14 33 23 / 0.14);
+  border-top: 1px solid rgb(246 239 226 / 0.16);
   font-size: 1rem;
   font-weight: 500;
 }
@@ -2128,10 +2147,10 @@ html.lk-intro-on body { overflow: hidden; }
   .lk-hero__cta > span, .lk-hero__cta .lk-btn, .lk-hero__secondary { width: 100%; justify-content: center; }
 }
 @media (max-width: 767px) { .lk-hero__hint { display: none; } }
-.lk-hero__strip { --strip-acc: var(--lk-red); }
+.lk-hero__strip { --strip-acc: var(--lk-apricot); }
 .lk-hero__price {
   padding-top: 1rem;
-  border-top: 2px solid var(--lk-green-ink);
+  border-top: 2px solid var(--lk-apricot);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;

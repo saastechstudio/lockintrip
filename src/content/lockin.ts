@@ -156,7 +156,7 @@ export const lockin = {
         tagline: "Transformation physique.",
         text: "Ton corps est ton premier capital. Tu réapprends à fonctionner à pleine puissance — et tu repars avec un protocole que tu peux tenir.",
         gains: ["Sommeil", "Nutrition", "Sport", "Énergie"],
-        color: "#f4e8d4",
+        color: "#f6efe2",
       },
       {
         id: "focus",
@@ -164,7 +164,7 @@ export const lockin = {
         tagline: "Élimination des distractions.",
         text: "Téléphone sous scellé, environnement sans bruit. Tu retrouves ce que tu avais perdu : la capacité de travailler profondément.",
         gains: ["Concentration", "Discipline", "Deep work"],
-        color: "#0e2117",
+        color: "#0f2a1d",
       },
       {
         id: "business",
@@ -188,7 +188,7 @@ export const lockin = {
         tagline: "Transformation 360°.",
         text: "Les quatre univers réunis, en petit groupe, avec un suivi individuel. L'expérience ultime pour celles et ceux qui veulent tout reconstruire.",
         gains: ["Health", "Focus", "Business", "Freedom", "Suivi individuel"],
-        color: "#1a3326",
+        color: "#1b4332",
       },
     ],
   },

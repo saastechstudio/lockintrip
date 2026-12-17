@@ -66,7 +66,7 @@ export function FlightArcs() {
           material: new THREE.ShaderMaterial({
             vertexShader: arcVertex,
             fragmentShader: arcFragment,
-            uniforms: { uProgress: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color("#f4e8d4") } },
+            uniforms: { uProgress: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new THREE.Color("#f6efe2") } },
             transparent: true,
             depthWrite: false,
             blending: THREE.NormalBlending,
@@ -78,7 +78,7 @@ export function FlightArcs() {
     [],
   );
   const origin = useMemo(() => new THREE.Vector3(...latLonToVec3(from.lat, from.lon, RADIUS)), []);
-  const markerMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#f4e8d4", transparent: true, depthWrite: false }), []);
+  const markerMat = useMemo(() => new THREE.MeshBasicMaterial({ color: "#f6efe2", transparent: true, depthWrite: false }), []);
   const ringGeo = useMemo(() => new THREE.RingGeometry(0.04, 0.052, 40), []);
   const head = useRef<THREE.Mesh>(null);
 
@@ -138,7 +138,7 @@ export function FlightArcs() {
             }}
             geometry={ringGeo}
           >
-            <meshBasicMaterial color="#0e2117" transparent depthWrite={false} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#0f2a1d" transparent depthWrite={false} side={THREE.DoubleSide} />
           </mesh>
         </group>
       ))}
