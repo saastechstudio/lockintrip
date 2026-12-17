@@ -1404,7 +1404,8 @@ html:has(.lk-root) {
   inset: 0;
   background: radial-gradient(40% 45% at 50% 52%, rgb(var(--lk-acc-rgb) / 0.12), transparent 70%);
 }
-.lk-profiles { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+/* Bande entre le titre (en haut) et les phrases (en bas) : les profils ne recouvrent jamais le texte. */
+.lk-profiles { position: absolute; inset: 34% 0 30% 0; z-index: 5; pointer-events: none; }
 .lk-profile {
   position: absolute;
   display: flex;
@@ -1431,8 +1432,15 @@ html:has(.lk-root) {
 @media (max-width: 767px) {
   .lk-profile { font-size: 0.65rem; padding: 0.4rem 0.7rem 0.4rem 0.4rem; }
   .lk-profile__avatar { width: 24px; height: 24px; }
-  .lk-profile--1, .lk-profile--3, .lk-profile--5, .lk-profile--7, .lk-profile--9, .lk-profile--11 { display: none; }
-  .lk-profiles { inset: 30% 0 22% 0; }
+  .lk-profile--1, .lk-profile--3, .lk-profile--5, .lk-profile--7, .lk-profile--9, .lk-profile--10, .lk-profile--11 { display: none; }
+  .lk-profiles { inset: 33% 0 38% 0; }
+  /* Sur mobile, les 5 profils visibles alternent gauche / droite, en escalier. */
+  .lk-profile--0, .lk-profile--2, .lk-profile--4, .lk-profile--6, .lk-profile--8 { left: auto !important; right: auto !important; }
+  .lk-profile--0 { left: 4% !important; top: 0% !important; }
+  .lk-profile--2 { right: 4% !important; top: 22% !important; }
+  .lk-profile--4 { left: 4% !important; top: 44% !important; }
+  .lk-profile--6 { right: 4% !important; top: 66% !important; }
+  .lk-profile--8 { left: 4% !important; top: 88% !important; }
 }
 .lk-net__line { margin-top: 0.25em; line-height: 1.1; }
 
