@@ -32,6 +32,7 @@ export const lockin = {
         { icon: "energy", text: "Retrouver énergie et confiance" },
       ],
     },
+    price: "3 500 € · vols non inclus",
     cta: "Réserver ma place",
     ctaSecondary: { label: "Découvrir le programme", href: "#dix-jours" },
     promise: "Pendant 10 jours, ton seul objectif est d'avancer.",
@@ -287,7 +288,7 @@ export const lockin = {
       ],
     },
     lockin: {
-      label: "10 jours LOCKIN · tout compris",
+      label: "10 jours LOCKIN · hors vols",
       includes: [
         "10 jours d'immersion encadrée",
         "Hébergement pendant tout le séjour",
@@ -296,6 +297,7 @@ export const lockin = {
         "Plan de vie à 10 ans, découpé en 90 jours",
         "Accès à vie à la communauté des membres",
       ],
+      excluded: "Vols non inclus : tu réserves ton billet, on s'occupe du reste dès ton arrivée.",
       note: "Paiement en plusieurs fois possible.",
     },
   },

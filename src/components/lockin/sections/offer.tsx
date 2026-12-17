@@ -133,6 +133,7 @@ export function Offer() {
               </span>
               <span className="lk-metal mt-3 text-3xl font-light md:text-5xl">€</span>
             </p>
+            <p className="lk-price-card__excluded mt-3">{offer.lockin.excluded}</p>
             <ul className="mt-8 grid gap-3 text-sm text-white/80">
               {offer.lockin.includes.map((i) => (
                 <li key={i} className="flex gap-3">

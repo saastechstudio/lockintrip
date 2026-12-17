@@ -2129,3 +2129,16 @@ html.lk-intro-on body { overflow: hidden; }
 }
 @media (max-width: 767px) { .lk-hero__hint { display: none; } }
 .lk-hero__strip { --strip-acc: var(--lk-red); }
+.lk-hero__price {
+  padding-top: 1rem;
+  border-top: 2px solid var(--lk-green-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lk-price-card__excluded {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgb(var(--lk-fg-rgb) / 0.9);
+}

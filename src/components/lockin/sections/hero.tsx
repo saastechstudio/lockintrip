@@ -137,6 +137,7 @@ export function Hero() {
               );
             })}
           </ul>
+          <p className="lk-hero__price mt-7">{hero.price}</p>
         </article>
       </div>
 

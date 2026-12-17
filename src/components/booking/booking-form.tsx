@@ -216,7 +216,7 @@ export function BookingForm({
                   {session.label} · {sessionDates(session)} · Asie
                 </p>
                 <p className="font-display mt-8 text-6xl font-normal tracking-[-0.03em] text-accent">{formatPrice(offer.price)}</p>
-                <p className="mt-1 text-xs text-muted">TTC par personne · facture envoyée par e-mail</p>
+                <p className="mt-1 text-xs text-muted">TTC par personne · vols non inclus · facture envoyée par e-mail</p>
               </motion.div>
             </AnimatePresence>
             <div className="my-8 h-0.5 bg-ink" />
