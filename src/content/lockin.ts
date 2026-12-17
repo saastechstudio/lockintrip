@@ -23,7 +23,7 @@ export const lockin = {
       "Lockin Trip organise des immersions intensives conçues pour t'aider à atteindre un objectif concret. Que ce soit perdre du poids, retrouver une routine saine ou transformer tes habitudes, nous créons l'environnement idéal pour rester concentré sur ce qui compte vraiment.",
     featured: {
       label: "Première expérience",
-      badge: "5 → 15 avril 2027 • Koh Samui • 10 jours",
+      badge: "5 → 15 avril 2027 • Koh Samui • 10 jours / 9 nuits",
       title: "Perte de poids & retour à une vie saine",
       points: [
         { icon: "move", text: "Bouger plus" },
@@ -207,15 +207,15 @@ export const lockin = {
       { time: "20:00", label: "Networking" },
     ],
     list: [
-      { n: 1, image: "/images/phuket/nai-harn-silhouettes.jpg", title: "Déconnexion", text: "Téléphone sous scellé. Bilan de départ. Tu poses ton point zéro." },
-      { n: 2, image: "/images/activites/fitness.jpg", title: "Corps", text: "Sport à l'aube, nutrition, sommeil : ton énergie devient une priorité." },
-      { n: 3, image: "/images/phuket/promthep.jpg", title: "Vérité", text: "Où en est vraiment ta vie ? Santé, argent, entourage : sans filtre." },
-      { n: 4, image: "/images/hotel/salle-masterclass.jpg", title: "Masterclass", text: "Des entrepreneurs qui l'ont fait. Pas de théorie : leurs méthodes." },
-      { n: 5, image: "/images/phuket/phang-nga-james-bond.jpg", title: "Défi", text: "Le jour où tu découvres que tes limites étaient ailleurs." },
+      { n: 1, image: "/images/koh-samui/ang-thong.jpg", title: "Déconnexion", text: "Téléphone sous scellé. Bilan de départ. Tu poses ton point zéro." },
+      { n: 2, image: "/images/koh-samui/salle-sport-plage.jpg", title: "Corps", text: "Sport à l'aube, nutrition, sommeil : ton énergie devient une priorité." },
+      { n: 3, image: "/images/koh-samui/overlap-stone.jpg", title: "Vérité", text: "Où en est vraiment ta vie ? Santé, argent, entourage : sans filtre." },
+      { n: 4, image: "/images/koh-samui/salle-seminaire.jpg", title: "Masterclass", text: "Des entrepreneurs qui l'ont fait. Pas de théorie : leurs méthodes." },
+      { n: 5, image: "/images/activites/fitness.jpg", title: "Défi", text: "Le jour où tu découvres que tes limites étaient ailleurs." },
       { n: 6, image: "/images/hotel/piscine-jardin.jpg", title: "Networking", text: "Les autres membres ne sont plus des inconnus. Ce sont tes alliés." },
-      { n: 7, image: "/images/phuket/rawai-bateaux.jpg", title: "Passage à l'action", text: "Tu lances ce que tu repousses depuis des mois. Aujourd'hui." },
-      { n: 8, image: "/images/phuket/phang-nga-rocher.jpg", title: "Coaching", text: "Un regard extérieur sur tes angles morts. Individuel et en groupe." },
-      { n: 9, image: "/images/phuket/nai-harn-coucher.jpg", title: "Plan de vie", text: "Ta vision à 10 ans, découpée en 90 jours. Signée devant le groupe." },
+      { n: 7, image: "/images/hotel/salle-masterclass.jpg", title: "Passage à l'action", text: "Tu lances ce que tu repousses depuis des mois. Aujourd'hui." },
+      { n: 8, image: "/images/hotel/piscine-facade.jpg", title: "Coaching", text: "Un regard extérieur sur tes angles morts. Individuel et en groupe." },
+      { n: 9, image: "/images/koh-samui/pavillon-coucher.jpg", title: "Plan de vie", text: "Ta vision à 10 ans, découpée en 90 jours. Signée devant le groupe." },
       { n: 10, image: "/images/activites/catamaran.jpg", title: "Nouvelle trajectoire", text: "Tu repars avec un plan, un système et un cercle qui te tire vers le haut." },
     ],
   },
@@ -288,7 +288,7 @@ export const lockin = {
       ],
     },
     lockin: {
-      label: "10 jours LOCKIN · hors vols",
+      label: "10 jours / 9 nuits LOCKIN · hors vols",
       includes: [
         "10 jours d'immersion encadrée",
         "Hébergement pendant tout le séjour",

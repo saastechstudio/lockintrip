@@ -59,7 +59,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Comment se déroule l'hébergement ?",
-        a: "Les participants logent dans le même hôtel, en chambre partagée, pendant les 10 jours du séjour. Le petit-déjeuner est servi à l'hôtel.",
+        a: "Les participants logent dans le même hôtel, en chambre partagée, pendant les 9 nuits du séjour (10 jours). Le petit-déjeuner est servi à l'hôtel.",
       },
       {
         q: "Que contient le plan d'action personnalisé ?",

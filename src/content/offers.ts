@@ -20,7 +20,7 @@ export const offers: Offer[] = [
     price: 3500,
     pitch: "Le programme complet sur place. Tu organises ton vol.",
     includes: [
-      "Hébergement pendant les 10 jours",
+      "Hébergement 9 nuits",
       "Assurance voyage incluse",
       "Encadrement à chaque étape du séjour (hors temps libre)",
       "Suivi personnalisé en groupe de 20 personnes",

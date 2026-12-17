@@ -133,7 +133,7 @@ export function BookingForm({
                   <span className="eyebrow text-accent">{s.label}</span>
                   <span className="text-xs text-muted">{left > 0 ? `${left} places disponibles` : "Complet"}</span>
                 </div>
-                <p className="font-display mt-3 text-2xl leading-tight text-ink">10 jours à Koh Samui. Une seule session.</p>
+                <p className="font-display mt-3 text-2xl leading-tight text-ink">10 jours / 9 nuits à Koh Samui. Une seule session.</p>
                 <p className="mt-1 text-sm text-muted">Du 5 au 15 avril 2027. Arrivée le 5, départ le 15 : réserve tes vols sur ces dates.</p>
                 <SessionStrip className="mt-6 text-ink" />
               </div>

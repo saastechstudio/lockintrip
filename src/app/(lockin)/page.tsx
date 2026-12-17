@@ -6,7 +6,7 @@ import { LockinExperience } from "@/components/lockin/experience";
 
 const title = `${site.name} — Passe à l'action. Obtiens des résultats.`;
 const description =
-  "Lockin Trip organise des immersions intensives de 10 jours pour atteindre un objectif concret : perdre du poids, retrouver une routine saine, transformer tes habitudes. Session unique du 5 au 15 avril 2027 à Koh Samui, en Thaïlande.";
+  "Lockin Trip organise des immersions intensives de 10 jours / 9 nuits pour atteindre un objectif concret : perdre du poids, retrouver une routine saine, transformer tes habitudes. Session unique du 5 au 15 avril 2027 à Koh Samui, en Thaïlande.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

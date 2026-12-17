@@ -16,11 +16,11 @@ export function SessionStrip({ className }: { className?: string }) {
     <div
       className={cn("lk-strip", className)}
       role="img"
-      aria-label={range ? `Session de 10 jours, ${range} 2027` : `Session de 10 jours en ${s.period.toLowerCase()}, dates exactes à venir`}
+      aria-label={range ? `Session de 10 jours et 9 nuits, ${range} 2027` : `Session de 10 jours en ${s.period.toLowerCase()}, dates exactes à venir`}
     >
       <div className="lk-strip__head">
         <span>{s.period}</span>
-        <span>{range ? `10 jours · ${range}` : "10 jours · dates à venir"}</span>
+        <span>{range ? `10 j / 9 nuits · ${range}` : "10 jours · dates à venir"}</span>
       </div>
       <div className="lk-strip__track">
         {days.map((d) => (
