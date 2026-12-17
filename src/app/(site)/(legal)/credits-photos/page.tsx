@@ -14,7 +14,7 @@ export default function CreditsPhotos() {
       <p className="eyebrow text-accent">Informations légales</p>
       <h1 className="mt-6">Crédits photos</h1>
       <p>
-        Les photos de Koh Samui et de l&apos;hôtel sont fournies par LOCKIN TRIP.
+        Les photos de Koh Samui sont fournies par LOCKIN TRIP.
         {credits.length > 0 && " Les autres photos sont utilisées selon leur licence :"}
       </p>
       <ul>
