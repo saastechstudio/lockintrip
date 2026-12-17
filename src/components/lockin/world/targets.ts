@@ -93,6 +93,12 @@ export function sceneTargets(section: SectionId, p: number, intro: number, mobil
       T.tintAmt = 0.3 + burst * 0.3;
       break;
     }
+    case "place":
+      // Les photos occupent la scène : une poussière lumineuse, à peine visible.
+      T.scatter = 1;
+      T.intensity = 0.3;
+      T.tintAmt = 0.4;
+      break;
     case "science":
       T.galaxy = 1;
       T.intensity = 0.3;

@@ -11,6 +11,7 @@ import { Revelation } from "./sections/revelation";
 import { Science } from "./sections/science";
 import { Method } from "./sections/method";
 import { Experiences } from "./sections/experiences";
+import { Place } from "./sections/place";
 import { Days } from "./sections/days";
 import { Network } from "./sections/network";
 import { Movement } from "./sections/movement";
@@ -38,6 +39,7 @@ export function LockinExperience() {
         <Science />
         <Method />
         <Experiences />
+        <Place />
         <Days />
         <Network />
         <Movement />

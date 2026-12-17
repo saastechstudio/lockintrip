@@ -193,8 +193,21 @@ export const lockin = {
     ],
   },
 
+  place: {
+    eyebrow: "Chapitre VI · Le lieu",
+    title: ["Koh Samui.", "Ton terrain de jeu pendant 10 jours."],
+    intro: "Mer turquoise, jungle et coucher de soleil sur le golfe de Thaïlande : un décor pensé pour te sortir de ton quotidien.",
+    slides: [
+      { image: "/images/koh-samui/ang-thong.jpg", ratio: 1124 / 1285, title: "Parc marin d'Ang Thong", place: "Excursion en mer", text: "Un archipel de 42 îles, des eaux turquoise et une vue qui remet les idées en place." },
+      { image: "/images/koh-samui/overlap-stone.jpg", ratio: 1120 / 1365, title: "Overlap Stone", place: "Randonnée au lever du jour", text: "Le rocher en équilibre au-dessus de la baie. Tu montes, tu respires, tu prends de la hauteur." },
+      { image: "/images/koh-samui/salle-sport-plage.jpg", ratio: 1200 / 800, title: "La salle de sport sur la plage", place: "Chaque matin", text: "Entraînement les pieds dans le sable, face à la mer. Ton énergie redevient une priorité." },
+      { image: "/images/koh-samui/salle-seminaire.jpg", ratio: 516 / 387, title: "La salle de séminaire", place: "Masterclass", text: "Lumière naturelle, vue sur les palmiers : l'endroit où l'on apprend et où l'on décide." },
+      { image: "/images/koh-samui/pavillon-coucher.jpg", ratio: 1536 / 1024, title: "Le pavillon du soir", place: "Bilan au coucher du soleil", text: "On se retrouve face à l'océan pour faire le point sur la journée et fixer celle de demain." },
+    ],
+  },
+
   days: {
-    eyebrow: "Chapitre VI · Les 10 jours",
+    eyebrow: "Chapitre VII · Les 10 jours",
     title: "Tu ne lis pas le programme. Tu le vis.",
     intro: "Une journée type commence avant le soleil et se termine quand tu as tenu ta parole.",
     schedule: [
@@ -221,7 +234,7 @@ export const lockin = {
   },
 
   network: {
-    eyebrow: "Chapitre VII · Le réseau",
+    eyebrow: "Chapitre VIII · Le réseau",
     title: "Tu ne seras plus jamais seul.",
     lines: ["Les opportunités viennent des personnes.", "Les personnes viennent du réseau.", "Le réseau est la base de tout."],
     /** Profils d'illustration (rôles types, sans nom) qui apparaissent autour du globe. */
@@ -242,7 +255,7 @@ export const lockin = {
   },
 
   movement: {
-    eyebrow: "Chapitre VIII · Le mouvement",
+    eyebrow: "Chapitre IX · Le mouvement",
     title: "Tu ne rejoins pas un programme.",
     subtitle: "Tu rejoins une génération de personnes qui refusent la médiocrité.",
     manifesto: [
@@ -262,7 +275,7 @@ export const lockin = {
   },
 
   transformation: {
-    eyebrow: "Chapitre IX · Transformation",
+    eyebrow: "Chapitre X · Transformation",
     title: "Deux versions. Une seule décision.",
     hint: "Glisse pour révéler",
     rows: [
@@ -276,7 +289,7 @@ export const lockin = {
   },
 
   offer: {
-    eyebrow: "Chapitre X · L'offre",
+    eyebrow: "Chapitre XI · L'offre",
     question: "Que vaut une décennie de ta vie ?",
     calculatorLabel: "Ce que tu gagnes en un an",
     calculatorDefault: 40000,

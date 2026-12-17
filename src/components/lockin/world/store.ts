@@ -12,6 +12,7 @@ export type SectionId =
   | "science"
   | "method"
   | "experiences"
+  | "place"
   | "days"
   | "network"
   | "movement"

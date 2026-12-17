@@ -13,12 +13,13 @@ const chapters: Record<string, string> = {
   science: "03 · La science",
   method: "04 · La méthode",
   experiences: "05 · Les expériences",
-  days: "06 · Les 10 jours",
-  network: "07 · Le réseau",
-  movement: "08 · Le mouvement",
-  transformation: "09 · Transformation",
-  offer: "10 · L'offre",
-  final: "11 · La décision",
+  place: "06 · Koh Samui",
+  days: "07 · Les 10 jours",
+  network: "08 · Le réseau",
+  movement: "09 · Le mouvement",
+  transformation: "10 · Transformation",
+  offer: "11 · L'offre",
+  final: "12 · La décision",
 };
 
 export function LockinHeader() {

@@ -33,6 +33,7 @@ html:has(.lk-root) {
 /* Ambiance forêt. */
 html:has(.lk-root)[data-chapter="trap"],
 html:has(.lk-root)[data-chapter="method"],
+html:has(.lk-root)[data-chapter="place"],
 html:has(.lk-root)[data-chapter="network"],
 html:has(.lk-root)[data-chapter="offer"] {
   --lk-bg: var(--lk-green);
@@ -1709,6 +1710,7 @@ html:has(.lk-root)[data-chapter="transformation"] .lk-btn--gold {
 }
 html:has(.lk-root)[data-chapter="trap"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="method"] .lk-btn--gold,
+html:has(.lk-root)[data-chapter="place"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="network"] .lk-btn--gold,
 html:has(.lk-root)[data-chapter="offer"] .lk-btn--gold {
   background: var(--lk-cream);
@@ -2160,4 +2162,171 @@ html.lk-intro-on body { overflow: hidden; }
   font-size: 0.82rem;
   font-weight: 600;
   color: rgb(var(--lk-fg-rgb) / 0.9);
+}
+
+/* ───────── Chapitre VI · Koh Samui : carrousel 3D ───────── */
+.lk-place {
+  /* Hauteur de la scène : limitée pour garder les photos nettes. */
+  --h: min(58vh, 460px, 56vw);
+  isolation: isolate;
+}
+.lk-place__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Fondu doux sur tous les bords : aucune arête visible. */
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 55%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 55%, #000 30%, transparent 100%);
+}
+.lk-place__ambient img {
+  object-fit: cover;
+  filter: blur(70px) saturate(1.4);
+  opacity: 0;
+  transition: opacity 1.4s var(--lk-ease);
+}
+.lk-place__ambient img.is-active { opacity: 0.5; }
+.lk-place__title2 { color: var(--lk-acc); }
+
+.lk-place__stage {
+  position: relative;
+  height: var(--h);
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+  perspective: 1600px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.lk-place__stage:active { cursor: grabbing; }
+.lk-place__slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--h);
+  width: calc(var(--h) * var(--r));
+  margin: 0;
+  transform:
+    translateX(-50%)
+    translateX(calc(var(--x) * var(--h)))
+    scale(var(--s))
+    rotateY(var(--ry));
+  transition: transform 1s var(--lk-ease), filter 1s var(--lk-ease), opacity 1s var(--lk-ease);
+  filter: brightness(0.5) saturate(0.75);
+  will-change: transform;
+}
+.lk-place__slide[data-depth="2"] { filter: brightness(0.32) saturate(0.6); opacity: 0.8; }
+.lk-place__slide:not(.is-active) { cursor: pointer; }
+.lk-place__slide:not(.is-active):hover { filter: brightness(0.72) saturate(0.9); }
+.lk-place__slide.is-active { filter: none; }
+.lk-place__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--lk-surface);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(246 239 226 / 0.08);
+}
+.lk-place__frame img { transform-origin: 50% 60%; }
+.lk-place__slide.is-active .lk-place__frame img { animation: lk-place-zoom 7.5s linear both; }
+.lk-place__slide.is-active .lk-place__frame::after {
+  /* Reflet qui passe une fois sur la photo à son arrivée. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: lk-place-sheen 1.6s 0.35s var(--lk-ease) both;
+  pointer-events: none;
+}
+@keyframes lk-place-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+@keyframes lk-place-sheen { to { transform: translateX(120%); } }
+
+.lk-place__caption {
+  min-height: 9.5rem;
+  margin-top: clamp(1.75rem, 4vh, 2.75rem);
+  text-align: center;
+}
+.lk-place__captionInner { animation: lk-place-rise 0.9s var(--lk-ease) both; }
+@keyframes lk-place-rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+.lk-place__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--lk-acc);
+}
+.lk-place__sep { width: 2rem; height: 1px; background: currentColor; opacity: 0.6; }
+
+.lk-place__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.lk-place__btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(var(--lk-fg-rgb) / 0.35);
+  color: rgb(var(--lk-fg-rgb));
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s var(--lk-ease);
+}
+@media (hover: hover) {
+  .lk-place__btn:hover { background: var(--lk-acc); border-color: var(--lk-acc); color: var(--lk-on-acc); transform: scale(1.06); }
+}
+.lk-place__btn:focus-visible, .lk-place__dots button:focus-visible { outline: 2px solid var(--lk-acc); outline-offset: 3px; }
+.lk-place__btn--ghost { border-color: transparent; opacity: 0.7; }
+.lk-place__btn--ghost:hover { opacity: 1; }
+.lk-place__dots { display: flex; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.lk-place__dots button {
+  position: relative;
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.lk-place__dots button::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(var(--lk-fg-rgb) / 0.22);
+  transform: translateY(-50%);
+}
+.lk-place__dots button.is-active { width: 3.5rem; }
+.lk-place__dots button { transition: width 0.6s var(--lk-ease); }
+.lk-place__fill {
+  position: absolute;
+  inset: 50% auto auto 0;
+  height: 3px;
+  width: 0;
+  border-radius: 3px;
+  background: var(--lk-acc);
+  transform: translateY(-50%);
+}
+.lk-place__dots .is-active .lk-place__fill { animation: lk-place-fill 7s linear both; }
+@keyframes lk-place-fill { to { width: 100%; } }
+
+@media (max-width: 767px) {
+  .lk-place { --h: min(56vh, 400px, 58vw); }
+  .lk-place__slide { --ry: 0deg !important; }
+  .lk-place__caption { min-height: 11rem; }
+  .lk-place__controls { gap: 0.6rem; }
+  .lk-place__dots { gap: 0.3rem; }
+  .lk-place__dots button { width: 1.25rem; }
+  .lk-place__dots button.is-active { width: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk-place__slide { transition: none; }
+  .lk-place__slide.is-active .lk-place__frame img,
+  .lk-place__slide.is-active .lk-place__frame::after,
+  .lk-place__captionInner { animation: none; }
+  .lk-place__dots .is-active .lk-place__fill { animation: none; width: 100%; }
 }

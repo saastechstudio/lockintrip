@@ -24,6 +24,7 @@ export const chapterInks: Record<SectionId, Inks> = {
   science: onCream,
   method: onGreen,
   experiences: onRed,
+  place: onGreen,
   days: onCream,
   network: onGreen,
   movement: onRed,
