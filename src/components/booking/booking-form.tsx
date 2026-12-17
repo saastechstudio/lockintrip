@@ -133,8 +133,8 @@ export function BookingForm({
                   <span className="eyebrow text-accent">{s.label}</span>
                   <span className="text-xs text-muted">{left > 0 ? `${left} places disponibles` : "Complet"}</span>
                 </div>
-                <p className="font-display mt-3 text-2xl leading-tight text-ink">10 jours en Asie. Une seule session.</p>
-                <p className="mt-1 text-sm text-muted">Les dates exactes d&apos;avril te seront communiquées dès qu&apos;elles sont fixées.</p>
+                <p className="font-display mt-3 text-2xl leading-tight text-ink">10 jours à Koh Samui. Une seule session.</p>
+                <p className="mt-1 text-sm text-muted">Du 5 au 15 avril 2027. Arrivée le 5, départ le 15 : réserve tes vols sur ces dates.</p>
                 <SessionStrip className="mt-6 text-ink" />
               </div>
             );
@@ -213,7 +213,7 @@ export function BookingForm({
               <motion.div key={`${offer.id}-${session.id}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }}>
                 <p className="font-display mt-5 text-3xl font-light">{offer.name}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {session.label} · {sessionDates(session)} · Asie
+                  {session.label} · {sessionDates(session)} · Koh Samui, Thaïlande
                 </p>
                 <p className="font-display mt-8 text-6xl font-normal tracking-[-0.03em] text-accent">{formatPrice(offer.price)}</p>
                 <p className="mt-1 text-xs text-muted">TTC par personne · vols non inclus · facture envoyée par e-mail</p>

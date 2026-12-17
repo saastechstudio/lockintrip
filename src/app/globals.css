@@ -349,9 +349,10 @@ html.lenis, html.lenis body { height: auto; }
 .lk-strip__day:first-child { border-left-color: transparent; }
 .lk-strip__band {
   --from: 0;
+  --len: 10;
   position: absolute;
   inset: 0 auto 0 0;
-  width: calc(100% / 3);
+  width: calc(var(--len) * 100% / 30);
   left: calc(var(--from) * 100% / 30);
   border: 2px solid var(--strip-acc);
   background: color-mix(in srgb, var(--strip-acc) 16%, transparent);
@@ -377,5 +378,5 @@ html.lenis, html.lenis body { height: auto; }
   .lk-strip__day:is(:nth-child(1), :nth-child(10), :nth-child(20), :nth-child(30)) { font-size: 0.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lk-strip__band { animation: none; left: calc(100% / 3); border-style: dashed; }
+  .lk-strip__band:not(.lk-strip__band--fixed) { animation: none; left: calc(100% / 3); border-style: dashed; }
 }

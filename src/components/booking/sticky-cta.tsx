@@ -53,7 +53,7 @@ export function StickyCta({ remaining }: { remaining: number }) {
             <div className="min-w-0 leading-tight">
               <p className="flex items-center gap-2 truncate text-[0.8125rem] font-medium text-ink">
                 <span className="size-1.5 shrink-0 rounded-full bg-bordeaux" />
-                <span className="tabular-nums">{remaining}</span> places restantes<span className="hidden sm:inline"> · Phuket 2027</span>
+                <span className="tabular-nums">{remaining}</span> places restantes<span className="hidden sm:inline"> · Koh Samui 2027</span>
               </p>
               <p className="truncate text-xs text-muted"><span className="hidden sm:inline">Prix fondateur </span>dès {formatPrice(startingPrice)}<span className="hidden sm:inline"> · en 4 fois</span><span className="hidden sm:inline"> · paiement sécurisé</span></p>
             </div>
@@ -70,7 +70,7 @@ export function StickyCta({ remaining }: { remaining: number }) {
             <Button asChild size="sm" className="shrink-0">
               <Link href="/reserver">
                 <span className="sm:hidden">Réserver</span>
-                <span className="hidden sm:inline">Je participe à Phuket 2027</span>
+                <span className="hidden sm:inline">Je participe à Koh Samui 2027</span>
                 <ArrowUpRight />
               </Link>
             </Button>

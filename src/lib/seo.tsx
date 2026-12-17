@@ -33,10 +33,11 @@ export function eventsJsonLd(sessions: Session[]) {
       remainingAttendeeCapacity: remaining,
       location: {
         "@type": "Place",
-        name: "Phuket",
+        name: "Koh Samui",
         address: {
           "@type": "PostalAddress",
-          addressRegion: "Phuket",
+          addressLocality: "Koh Samui",
+          addressRegion: "Surat Thani",
           addressCountry: "TH",
         },
       },

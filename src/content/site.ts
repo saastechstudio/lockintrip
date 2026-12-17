@@ -3,12 +3,12 @@ export const site = {
   shortName: "Lockin Trip",
   tagline: "10 jours pour changer de trajectoire.",
   description:
-    "Une immersion de 10 jours en Thaïlande, à Bali, au Vietnam ou en Malaisie pour reconstruire ta santé, ta discipline, ton mindset, ton business, tes finances et ta liberté. Un reset de vie.",
+    "Une immersion de 10 jours à Koh Samui, en Thaïlande, pour reconstruire ta santé, ta discipline, ton mindset, ton business, tes finances et ta liberté. Un reset de vie.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://lockintrip.com",
   locale: "fr_FR",
   email: "contact@lockintrip.com",
   whatsapp: { display: "+33 6 52 57 76 96", href: "https://wa.me/33652577696" },
-  edition: "Édition fondatrice · Avril 2027",
+  edition: "Édition fondatrice · 5 → 15 avril 2027",
   social: {
     instagram: "https://www.instagram.com/lockintrip",
     linkedin: "https://www.linkedin.com/company/lockintrip",

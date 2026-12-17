@@ -9,7 +9,7 @@ export const OFFERS = {
 } as const;
 
 export const SESSIONS = {
-  s1: { label: "Session Avril", dates: "avril 2027, dates exactes à venir", capacity: 20 },
+  s1: { label: "Session Avril", dates: "du 5 au 15 avril 2027", capacity: 20 },
 } as const;
 
 export type OfferId = keyof typeof OFFERS;

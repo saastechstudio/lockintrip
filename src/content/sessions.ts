@@ -25,10 +25,10 @@ export type Session = {
 export const editionYear = 2027;
 
 export const sessions: Session[] = [
-  { id: "s1", label: "Session Avril", period: "Avril 2027", capacity: 20, taken: 0, displayFloor: 8 },
+  { id: "s1", label: "Session Avril", period: "Avril 2027", start: "2027-04-05", end: "2027-04-15", capacity: 20, taken: 0, displayFloor: 8 },
 ];
 
-/** « 4 avril → 13 avril » si les dates sont fixées, sinon « Avril 2027 · dates à venir ». */
+/** « 5 avril → 15 avril » si les dates sont fixées, sinon « Avril 2027 · dates à venir ». */
 export function sessionDates(s: Pick<Session, "period" | "start" | "end">) {
   return s.start && s.end ? `${formatDay(s.start)} → ${formatDay(s.end)}` : `${s.period} · dates à venir`;
 }

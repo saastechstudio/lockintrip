@@ -9,7 +9,7 @@ import { findGoal } from "@/content/goals";
 
 export const metadata: Metadata = {
   title: "Réserver ma place",
-  description: `Réserve ta place pour la session d'avril 2027 de ${site.name}. 20 places, paiement sécurisé.`,
+  description: `Réserve ta place pour la session du 5 au 15 avril 2027 de ${site.name} à Koh Samui. 20 places, paiement sécurisé.`,
   alternates: { canonical: "/reserver" },
 };
 
@@ -34,7 +34,7 @@ export default async function ReserverPage({
           as="h1"
           eyebrow={site.edition}
           title="Réserver ma place"
-          intro="Une seule session de 10 jours en avril. Renseigne tes informations, puis règle ta place en ligne en toute sécurité. Ta place est confirmée dès le paiement validé, facture à l'appui."
+          intro="Une seule session de 10 jours, du 5 au 15 avril 2027 à Koh Samui. Renseigne tes informations, puis règle ta place en ligne en toute sécurité. Ta place est confirmée dès le paiement validé, facture à l'appui."
         />
         <div className="mt-16 md:mt-20">
           <BookingForm sessions={sessions} cancelled={annule === "1"} defaultOffer={defaultOffer} defaultSession={defaultSession} defaultGoal={goal ? `Mon objectif : ${goal.title.toLowerCase()}. ` : undefined} />

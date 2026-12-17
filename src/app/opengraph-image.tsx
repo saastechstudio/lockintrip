@@ -32,7 +32,7 @@ export default function OpengraphImage() {
           <span>·</span>
           <span>Communauté</span>
           <span>·</span>
-          <span>Phuket</span>
+          <span>Koh Samui</span>
         </div>
       </div>
     ),

@@ -55,7 +55,7 @@ export const faq: FaqGroup[] = [
       },
       {
         q: "Les vols sont-ils inclus ?",
-        a: "Non, tu réserves ton vol toi-même. Une fois sur place, le transport de l'aéroport à l'hôtel et pour tous les déplacements du séjour est compris.",
+        a: "Non, tu réserves ton vol toi-même jusqu'à Koh Samui (aéroport USM, en général via Bangkok). Une fois sur place, le transport de l'aéroport à l'hôtel et pour tous les déplacements du séjour est compris.",
       },
       {
         q: "Comment se déroule l'hébergement ?",

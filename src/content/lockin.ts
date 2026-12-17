@@ -23,7 +23,7 @@ export const lockin = {
       "Lockin Trip organise des immersions intensives conçues pour t'aider à atteindre un objectif concret. Que ce soit perdre du poids, retrouver une routine saine ou transformer tes habitudes, nous créons l'environnement idéal pour rester concentré sur ce qui compte vraiment.",
     featured: {
       label: "Première expérience",
-      badge: "Session Avril • Asie • 10 jours",
+      badge: "5 → 15 avril 2027 • Koh Samui • 10 jours",
       title: "Perte de poids & retour à une vie saine",
       points: [
         { icon: "move", text: "Bouger plus" },
@@ -305,12 +305,7 @@ export const lockin = {
   final: {
     eyebrow: "Épilogue",
     from: { name: "Paris", lat: 48.86, lon: 2.35 },
-    destinations: [
-      { id: "thailande", name: "Thaïlande", place: "Phuket", lat: 7.88, lon: 98.39 },
-      { id: "vietnam", name: "Vietnam", place: "Da Nang", lat: 16.05, lon: 108.2 },
-      { id: "bali", name: "Bali", place: "Uluwatu", lat: -8.83, lon: 115.09 },
-      { id: "malaisie", name: "Malaisie", place: "Langkawi", lat: 6.35, lon: 99.8 },
-    ],
+    destinations: [{ id: "koh-samui", name: "Koh Samui", place: "Koh Samui, Thaïlande", lat: 9.51, lon: 100.01 }],
     lines: ["Le futur toi existe déjà.", "La seule question est :", "Quand décides-tu de le rencontrer ?"],
     cta: "JE ME LOCK IN",
   },

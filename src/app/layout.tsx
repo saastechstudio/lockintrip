@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   keywords: [
     "Lockin Trip",
-    "séminaire entrepreneurs Phuket",
+    "séminaire entrepreneurs Koh Samui",
     "accélérateur d'objectifs",
     "immersion entrepreneurs",
     "masterclass entrepreneuriat",

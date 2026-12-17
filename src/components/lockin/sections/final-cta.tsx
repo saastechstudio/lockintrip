@@ -14,7 +14,7 @@ const { final } = lockin;
 const n = final.destinations.length;
 
 /**
- * Épilogue : la planète vue de l'espace. La caméra plonge vers chaque destination,
+ * Épilogue : la planète vue de l'espace. La caméra plonge vers la destination,
  * puis recule pour le plan large — et la question finale.
  */
 export function FinalCta() {
@@ -72,11 +72,13 @@ export function FinalCta() {
               <p className="lk-display lk-metal mt-3 text-6xl md:text-9xl">{d.name}</p>
             </motion.div>
           </AnimatePresence>
+          {n > 1 && (
           <ol className="lk-dest-dots mt-8" aria-hidden>
             {final.destinations.map((x, i) => (
               <li key={x.id} className={i === dest ? "is-active" : undefined} />
             ))}
           </ol>
+          )}
         </div>
 
         {/* Plan large : la question. */}

@@ -10,15 +10,17 @@ const days = Array.from({ length: 30 }, (_, i) => i + 1);
 export function SessionStrip({ className }: { className?: string }) {
   const s = sessions[0];
   const fixed = s.start ? Number(s.start.slice(8, 10)) : null;
+  const last = s.end ? Number(s.end.slice(8, 10)) : null;
+  const range = fixed && last ? `du ${fixed} au ${last} avril` : null;
   return (
     <div
       className={cn("lk-strip", className)}
       role="img"
-      aria-label={fixed ? `Session de 10 jours, ${s.period}` : `Session de 10 jours en ${s.period.toLowerCase()}, dates exactes à venir`}
+      aria-label={range ? `Session de 10 jours, ${range} 2027` : `Session de 10 jours en ${s.period.toLowerCase()}, dates exactes à venir`}
     >
       <div className="lk-strip__head">
         <span>{s.period}</span>
-        <span>{fixed ? "10 jours" : "10 jours · dates à venir"}</span>
+        <span>{range ? `10 jours · ${range}` : "10 jours · dates à venir"}</span>
       </div>
       <div className="lk-strip__track">
         {days.map((d) => (
@@ -28,7 +30,7 @@ export function SessionStrip({ className }: { className?: string }) {
         ))}
         <span
           className={cn("lk-strip__band", fixed && "lk-strip__band--fixed")}
-          style={fixed ? ({ "--from": fixed - 1 } as React.CSSProperties) : undefined}
+          style={fixed ? ({ "--from": fixed - 1, "--len": last ? last - fixed + 1 : 10 } as React.CSSProperties) : undefined}
           aria-hidden
         >
           <span>10 J</span>
