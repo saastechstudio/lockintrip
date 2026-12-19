@@ -19,6 +19,8 @@ const onCreamSoft: Inks = { base: "#cdbb9c", accent: palette.apricot };
 
 export const chapterInks: Record<SectionId, Inks> = {
   hero: onCreamSoft,
+  how: onGreen,
+  why: onCream,
   trap: onGreen,
   revelation: onRed,
   science: onCream,
@@ -29,6 +31,6 @@ export const chapterInks: Record<SectionId, Inks> = {
   network: onGreen,
   movement: onRed,
   transformation: onCream,
-  offer: onGreen,
+  offer: onCream,
   final: onRed,
 };

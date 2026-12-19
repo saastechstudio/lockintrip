@@ -7,6 +7,8 @@ import type { Euler, Vector3 } from "three";
 
 export type SectionId =
   | "hero"
+  | "how"
+  | "why"
   | "trap"
   | "revelation"
   | "science"

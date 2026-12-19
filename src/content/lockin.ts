@@ -1,29 +1,27 @@
 /**
- * LOCKIN TRIP — textes de l'expérience immersive (page d'accueil).
- * Tout le contenu de la page est ici : aucun composant à toucher pour modifier un texte.
+ * LOCKIN TRIP — textes de la page d'accueil.
+ * Tout le contenu de la page est ici : aucun composant à toucher pour modifier un texte.
+ * Chaque information vient du programme réel (offre, FAQ, session) : n'ajoute rien d'invérifiable.
  */
 
 export const lockin = {
   price: 3500,
   durationDays: 10,
   bookingHref: "/reserver",
-
-  intro: {
-    skip: "Passer l'intro",
-    count: "jours",
-    lines: ["Même environnement.", "Mêmes habitudes.", "Même vie."],
-    switchLine: "Change d'environnement.",
-    lock: "LOCK IN",
-  },
+  cta: "Réserver ma place",
 
   hero: {
-    eyebrow: "LOCKIN TRIP · Immersions transformationnelles",
-    title: ["Passe à l'action.", "Obtiens des résultats."],
+    badge: "Session unique · 5 → 15 avril 2027 · 20 places",
+    title: ["10 jours à Koh Samui", "pour perdre du poids et retrouver une vie saine."],
     subtitle:
-      "Lockin Trip organise des immersions intensives conçues pour t'aider à atteindre un objectif concret. Que ce soit perdre du poids, retrouver une routine saine ou transformer tes habitudes, nous créons l'environnement idéal pour rester concentré sur ce qui compte vraiment.",
-    featured: {
+      "Une immersion encadrée en petit groupe : du sport chaque jour, des masterclass le matin, un suivi personnalisé et un plan d'action pour tenir en rentrant.",
+    ctaSecondary: { label: "Voir comment ça marche", href: "#programme" },
+    reassurance: ["3 500 € · vols non inclus", "Hébergement, transferts et 2 repas par jour inclus", "Paiement en 3 ou 4 fois possible"],
+    card: {
+      image: "/images/koh-samui/ang-thong.jpg",
+      imageAlt: "Parc marin d'Ang Thong, au large de Koh Samui : des îles couvertes de jungle dans une mer turquoise",
+      place: "Koh Samui, Thaïlande",
       label: "Première expérience",
-      badge: "5 → 15 avril 2027 • Koh Samui • 10 jours / 9 nuits",
       title: "Perte de poids & retour à une vie saine",
       points: [
         { icon: "move", text: "Bouger plus" },
@@ -32,296 +30,110 @@ export const lockin = {
         { icon: "energy", text: "Retrouver énergie et confiance" },
       ],
     },
-    price: "3 500 € · vols non inclus",
-    cta: "Réserver ma place",
-    ctaSecondary: { label: "Découvrir le programme", href: "#dix-jours" },
-    promise: "Pendant 10 jours, ton seul objectif est d'avancer.",
-    scrollHint: "Fais défiler. Ta vie actuelle t'attend.",
   },
 
-  trap: {
-    eyebrow: "Chapitre I · Le piège",
-    title: "Tu sais déjà quoi faire.",
-    lead: "Alors pourquoi tu ne le fais pas ?",
-    walls: [
-      { word: "Procrastination", line: "« Je commence lundi. » Ça fait trois ans." },
-      { word: "Routine", line: "Les mêmes journées. En boucle." },
-      { word: "Distractions", line: "Une notification de plus. Ton cerveau ne finit plus rien." },
-      { word: "Zéro focus", line: "Occupé toute la journée. Rien d'important n'avance." },
-      { word: "Hygiène de vie", line: "Mal dormir. Mal manger. Se demander pourquoi on est fatigué." },
-      { word: "Solitude", line: "Personne autour de toi ne vise plus haut. Alors toi non plus." },
-    ],
-    notifications: [
-      "47 mails non lus",
-      "Réunion dans 5 min",
-      "Ton écran : 6 h 12 aujourd'hui",
-      "« On sort ce soir ? »",
-      "Nouvelle story",
-      "Prélèvement effectué",
-      "Rappel : salle de sport",
-      "12 messages dans « Famille »",
-      "Offre flash -70 %",
-      "Tu as été mentionné",
-    ],
-    outro: "Et tu reviens toujours à tes anciennes habitudes.",
-  },
-
-  revelation: {
-    eyebrow: "Chapitre II · La révélation",
-    giant: "Le problème n'est pas toi",
-    lines: ["Le problème, c'est ton environnement.", "Les habitudes sont contagieuses.", "L'ambition aussi."],
-  },
-
-  science: {
-    eyebrow: "Chapitre III · La science de l'environnement",
-    title: "Ton entourage décide plus que ta motivation.",
-    intro:
-      "Les chercheurs Nicholas Christakis et James Fowler ont suivi plus de 12 000 personnes pendant 32 ans. Leur conclusion : nos comportements se propagent dans nos réseaux, jusqu'à trois degrés de séparation — les amis des amis de nos amis.",
-    vizHint: "Touche une personne du réseau pour voir son influence se propager.",
-    modes: { drag: "Un entourage qui freine", lift: "Un entourage qui pousse" },
-    stats: [
-      { value: 57, prefix: "+", suffix: " %", text: "de risque de devenir obèse quand un ami proche le devient.", source: "New England Journal of Medicine, 2007" },
-      { value: 67, prefix: "−", suffix: " %", text: "de probabilité de fumer quand ton conjoint arrête.", source: "New England Journal of Medicine, 2008" },
-      { value: 25, prefix: "+", suffix: " %", text: "de probabilité d'être heureux quand un ami proche qui vit près de toi le devient.", source: "British Medical Journal, 2008" },
-    ],
-    quote: "Tu deviens la moyenne des cinq personnes avec qui tu passes le plus de temps.",
-    quoteAuthor: "Jim Rohn",
-  },
-
-  method: {
-    eyebrow: "Chapitre IV · La méthode LOCKIN",
-    title: "7 piliers. Une seule trajectoire.",
-    intro:
-      "Chaque journée du séjour travaille les sept en même temps. Pas de module à cocher : un environnement où chaque pilier tire les autres vers le haut.",
-    pillars: [
+  how: {
+    eyebrow: "Comment ça marche",
+    title: "Trois étapes. Tu n'as rien d'autre à organiser.",
+    steps: [
       {
-        id: "mental",
-        name: "Mental",
-        promise: "Reprendre le contrôle de ta tête.",
-        text: "Clarté, confiance, gestion du stress. Tu identifies les histoires qui te freinent et tu repars avec des routines mentales simples à tenir.",
-        practices: ["Journal du matin", "Coaching individuel", "Défis d'inconfort"],
+        title: "Tu réserves ta place",
+        text: "Deux minutes en ligne, paiement sécurisé. Un entretien d'entrée fixe ensuite ton objectif et adapte ton parcours.",
+        detail: "Carte, Apple Pay, Google Pay ou 3 à 4 fois avec Klarna",
       },
       {
-        id: "sante",
-        name: "Santé",
-        promise: "Ton corps, ton premier capital.",
-        text: "Sommeil, nutrition, mouvement. Dix jours pour sentir la différence, et un protocole réaliste pour la garder en rentrant.",
-        practices: ["Sport chaque matin", "Repas pensés pour l'énergie", "Sommeil réglé"],
+        title: "Tu vis 10 jours encadrés à Koh Samui",
+        text: "On vient te chercher à l'aéroport. Masterclass le matin, sport l'après-midi, une excursion, et la soirée de clôture en catamaran.",
+        detail: "Hôtel partagé avec le groupe · 9 nuits",
       },
       {
-        id: "discipline",
-        name: "Discipline",
-        promise: "Faire ce que tu as dit. Même sans envie.",
-        text: "La discipline n'est pas un trait de caractère, c'est un cadre. Pendant dix jours, le cadre est là, et tu apprends à le reconstruire chez toi.",
-        practices: ["Réveil à heure fixe", "Engagements tenus devant le groupe", "Suivi quotidien"],
-      },
-      {
-        id: "productivite",
-        name: "Productivité",
-        promise: "Moins d'agitation, plus de résultats.",
-        text: "Priorités, blocs de concentration, téléphone à sa place. Tu avances sur ton vrai projet pendant le séjour, pas sur une to-do list.",
-        practices: ["Blocs de deep work", "Méthode de priorisation", "Zéro notification"],
-      },
-      {
-        id: "business",
-        name: "Business",
-        promise: "Passer de l'idée à l'exécution.",
-        text: "Ton projet sur la table, avec des entrepreneurs qui l'ont déjà fait. Offre, clients, vente : tu repars avec les prochaines actions écrites.",
-        practices: ["Masterclass", "Ateliers en petit groupe", "Pitch devant le groupe"],
-      },
-      {
-        id: "finance",
-        name: "Finance",
-        promise: "Comprendre l'argent pour arrêter de le subir.",
-        text: "Budget, épargne, revenus, investissement : les bases que l'école n'enseigne pas, appliquées à ta situation.",
-        practices: ["Bilan de ta situation", "Plan d'épargne et d'investissement", "Leviers de revenus"],
-      },
-      {
-        id: "liberte",
-        name: "Liberté",
-        promise: "Construire la vie que tu choisis.",
-        text: "Le pilier qui relie tous les autres : où tu veux vivre, travailler, avec qui. Ta vision à 10 ans, découpée en 90 jours.",
-        practices: ["Vision à 10 ans", "Plan d'action 90 jours", "La communauté après le séjour"],
+        title: "Tu repars avec un plan",
+        text: "Un entretien de sortie, ton plan d'action personnalisé et la communauté privée pour tenir dans la durée.",
+        detail: "La suite est écrite avant ton départ",
       },
     ],
   },
 
-  experiences: {
-    eyebrow: "Chapitre V · Les expériences LOCKIN",
-    pillars: ["Mental", "Santé", "Discipline", "Productivité", "Business", "Finance", "Liberté"],
-    items: [
+  why: {
+    eyebrow: "Pourquoi ça marche",
+    title: "Seul, tu recommences lundi. Ici, tu avances dès le premier jour.",
+    benefits: [
       {
-        id: "health",
-        name: "Health",
-        tagline: "Transformation physique.",
-        text: "Ton corps est ton premier capital. Tu réapprends à fonctionner à pleine puissance — et tu repars avec un protocole que tu peux tenir.",
-        gains: ["Sommeil", "Nutrition", "Sport", "Énergie"],
-        color: "#f6efe2",
+        title: "Un environnement qui t'aide",
+        text: "Loin de ton quotidien et de ses tentations, ta journée est construite pour bouger, bien manger et tenir tes objectifs.",
       },
       {
-        id: "focus",
-        name: "Focus",
-        tagline: "Élimination des distractions.",
-        text: "Téléphone sous scellé, environnement sans bruit. Tu retrouves ce que tu avais perdu : la capacité de travailler profondément.",
-        gains: ["Concentration", "Discipline", "Deep work"],
-        color: "#0f2a1d",
+        title: "Un groupe qui te tire vers le haut",
+        text: "20 personnes qui veulent avancer, et un encadrement qui suit chacun. Difficile de lâcher quand tout le monde autour de toi tient.",
       },
       {
-        id: "business",
-        name: "Business",
-        tagline: "Création et croissance.",
-        text: "Ton vrai projet, sur la table, avec des entrepreneurs qui l'ont déjà fait. Tu repars avec une stratégie — et la pression saine du groupe pour l'exécuter.",
-        gains: ["Stratégie", "Exécution", "Réseau"],
-        color: "#f9c9a8",
-      },
-      {
-        id: "freedom",
-        name: "Freedom",
-        tagline: "Construction de liberté.",
-        text: "Budget, investissement, revenus. Tu comprends comment l'argent travaille — et tu construis ce qui te rendra libre de ton temps et de ton lieu.",
-        gains: ["Finance", "Investissement", "Patrimoine"],
-        color: "#fff6e8",
-      },
-      {
-        id: "elite",
-        name: "Elite",
-        tagline: "Transformation 360°.",
-        text: "Les quatre univers réunis, en petit groupe, avec un suivi individuel. L'expérience ultime pour celles et ceux qui veulent tout reconstruire.",
-        gains: ["Health", "Focus", "Business", "Freedom", "Suivi individuel"],
-        color: "#1b4332",
+        title: "Des habitudes qui tiennent",
+        text: "Tu ne repars pas avec un souvenir de vacances, mais avec un plan concret et un groupe qui continue de te suivre.",
       },
     ],
+    proof: {
+      value: "+57 %",
+      text: "de risque de devenir obèse quand un ami proche le devient. Nos habitudes se propagent dans notre entourage : autant s'entourer des bonnes.",
+      source: "Christakis & Fowler, New England Journal of Medicine, 2007 · 12 067 personnes suivies pendant 32 ans",
+    },
   },
 
   place: {
-    eyebrow: "Chapitre VI · Le lieu",
-    title: ["Koh Samui.", "Ton terrain de jeu pendant 10 jours."],
-    intro: "Mer turquoise, jungle et coucher de soleil sur le golfe de Thaïlande : un décor pensé pour te sortir de ton quotidien.",
+    eyebrow: "Le lieu et la journée",
+    title: ["Koh Samui.", "Voilà à quoi ressemblent tes 10 jours."],
+    intro: "Mer turquoise, jungle et golfe de Thaïlande : un cadre qui te sort de ton quotidien dès l'arrivée.",
     slides: [
-      { image: "/images/koh-samui/ang-thong.jpg", ratio: 1124 / 1285, title: "Parc marin d'Ang Thong", place: "Excursion en mer", text: "Un archipel de 42 îles, des eaux turquoise et une vue qui remet les idées en place." },
-      { image: "/images/koh-samui/overlap-stone.jpg", ratio: 1120 / 1365, title: "Overlap Stone", place: "Randonnée au lever du jour", text: "Le rocher en équilibre au-dessus de la baie. Tu montes, tu respires, tu prends de la hauteur." },
-      { image: "/images/koh-samui/salle-sport-plage.jpg", ratio: 1200 / 800, title: "La salle de sport sur la plage", place: "Chaque matin", text: "Entraînement les pieds dans le sable, face à la mer. Ton énergie redevient une priorité." },
-      { image: "/images/koh-samui/salle-seminaire.jpg", ratio: 516 / 387, title: "La salle de séminaire", place: "Masterclass", text: "Lumière naturelle, vue sur les palmiers : l'endroit où l'on apprend et où l'on décide." },
-      { image: "/images/koh-samui/pavillon-coucher.jpg", ratio: 1536 / 1024, title: "Le pavillon du soir", place: "Bilan au coucher du soleil", text: "On se retrouve face à l'océan pour faire le point sur la journée et fixer celle de demain." },
+      { image: "/images/koh-samui/ang-thong.jpg", ratio: 1124 / 1285, title: "Parc marin d'Ang Thong", place: "Au large de Koh Samui", text: "Un archipel de 42 îles et une mer turquoise : le décor de ton séjour." },
+      { image: "/images/koh-samui/salle-sport-plage.jpg", ratio: 1200 / 800, title: "La salle de sport sur la plage", place: "Activité de l'après-midi", text: "Entraînement les pieds dans le sable, face à la mer. Tous niveaux, même grand débutant." },
+      { image: "/images/koh-samui/overlap-stone.jpg", ratio: 1120 / 1365, title: "Overlap Stone", place: "Randonnée", text: "Le rocher en équilibre au-dessus de la baie. Une des activités au choix." },
+      { image: "/images/koh-samui/salle-seminaire.jpg", ratio: 516 / 387, title: "La salle de séminaire", place: "Masterclass du matin", text: "Lumière naturelle et vue sur les palmiers, pour les masterclass et le travail en groupe." },
+      { image: "/images/koh-samui/pavillon-coucher.jpg", ratio: 1536 / 1024, title: "Le pavillon face à l'océan", place: "Travail en groupe", text: "Des espaces ouverts sur la mer pour avancer ensemble." },
     ],
-  },
-
-  days: {
-    eyebrow: "Chapitre VII · Les 10 jours",
-    title: "Tu ne lis pas le programme. Tu le vis.",
-    intro: "Une journée type commence avant le soleil et se termine quand tu as tenu ta parole.",
-    schedule: [
-      { time: "05:30", label: "Réveil" },
-      { time: "06:00", label: "Sport" },
-      { time: "07:30", label: "Nutrition" },
-      { time: "09:00", label: "Masterclass" },
-      { time: "15:00", label: "Défi" },
-      { time: "18:00", label: "Coaching" },
-      { time: "20:00", label: "Networking" },
+    dayTitle: "Une journée type",
+    day: [
+      { time: "7 h – 9 h", label: "Petit-déjeuner à l'hôtel" },
+      { time: "10 h – 12 h", label: "Masterclass et travail en groupe" },
+      { time: "12 h", label: "Déjeuner au restaurant" },
+      { time: "15 h – 17 h", label: "Sport au choix" },
+      { time: "Dès 17 h", label: "Temps libre" },
     ],
-    list: [
-      { n: 1, image: "/images/koh-samui/ang-thong.jpg", title: "Déconnexion", text: "Téléphone sous scellé. Bilan de départ. Tu poses ton point zéro." },
-      { n: 2, image: "/images/koh-samui/salle-sport-plage.jpg", title: "Corps", text: "Sport à l'aube, nutrition, sommeil : ton énergie devient une priorité." },
-      { n: 3, image: "/images/koh-samui/overlap-stone.jpg", title: "Vérité", text: "Où en est vraiment ta vie ? Santé, argent, entourage : sans filtre." },
-      { n: 4, image: "/images/koh-samui/salle-seminaire.jpg", title: "Masterclass", text: "Des entrepreneurs qui l'ont fait. Pas de théorie : leurs méthodes." },
-      { n: 5, image: "/images/koh-samui/salle-sport-plage.jpg", title: "Défi", text: "Le jour où tu découvres que tes limites étaient ailleurs." },
-      { n: 6, image: "/images/koh-samui/pavillon-coucher.jpg", title: "Networking", text: "Les autres membres ne sont plus des inconnus. Ce sont tes alliés." },
-      { n: 7, image: "/images/koh-samui/salle-seminaire.jpg", title: "Passage à l'action", text: "Tu lances ce que tu repousses depuis des mois. Aujourd'hui." },
-      { n: 8, image: "/images/koh-samui/overlap-stone.jpg", title: "Coaching", text: "Un regard extérieur sur tes angles morts. Individuel et en groupe." },
-      { n: 9, image: "/images/koh-samui/pavillon-coucher.jpg", title: "Plan de vie", text: "Ta vision à 10 ans, découpée en 90 jours. Signée devant le groupe." },
-      { n: 10, image: "/images/koh-samui/ang-thong.jpg", title: "Nouvelle trajectoire", text: "Tu repars avec un plan, un système et un cercle qui te tire vers le haut." },
-    ],
-  },
-
-  network: {
-    eyebrow: "Chapitre VIII · Le réseau",
-    title: "Tu ne seras plus jamais seul.",
-    lines: ["Les opportunités viennent des personnes.", "Les personnes viennent du réseau.", "Le réseau est la base de tout."],
-    /** Profils d'illustration (rôles types, sans nom) qui apparaissent autour du globe. */
-    profiles: [
-      "Fondatrice e-commerce · Lyon",
-      "Développeur freelance · Bordeaux",
-      "Coach sportif · Genève",
-      "Investisseur immobilier · Bruxelles",
-      "Créatrice de contenu · Paris",
-      "Consultant · Montréal",
-      "Étudiant entrepreneur · Lille",
-      "Directrice commerciale · Nantes",
-      "Infirmière en reconversion · Marseille",
-      "Fondateur SaaS · Toulouse",
-      "Avocate · Casablanca",
-      "Photographe · Nice",
-    ],
-  },
-
-  movement: {
-    eyebrow: "Chapitre IX · Le mouvement",
-    title: "Tu ne rejoins pas un programme.",
-    subtitle: "Tu rejoins une génération de personnes qui refusent la médiocrité.",
-    manifesto: [
-      "Nous nous levons avant les excuses.",
-      "Nous choisissons nos journées au lieu de les subir.",
-      "Nous tirons les autres vers le haut.",
-      "Nous préférons l'inconfort qui fait grandir au confort qui endort.",
-      "Nous ne cherchons pas la motivation. Nous construisons l'environnement.",
-    ],
-    marquee: "REFUSER LA MÉDIOCRITÉ",
-    card: {
-      label: "Membre fondateur",
-      edition: "Génération 2027",
-      placeholder: "Ton prénom",
-      hint: "Écris ton prénom : voici la carte qui t'attend.",
-    },
-  },
-
-  transformation: {
-    eyebrow: "Chapitre X · Transformation",
-    title: "Deux versions. Une seule décision.",
-    hint: "Glisse pour révéler",
-    rows: [
-      { area: "Santé", before: "Fatigué dès 15 h", after: "Énergie stable toute la journée" },
-      { area: "Mental", before: "Dispersé, anxieux", after: "Calme, clair, concentré" },
-      { area: "Confiance", before: "« Ce n'est pas pour moi »", after: "« Je l'ai déjà fait une fois »" },
-      { area: "Réseau", before: "Seul face à ses doutes", after: "Un cercle qui pousse vers le haut" },
-      { area: "Business", before: "Des idées, pas d'exécution", after: "Un plan à 90 jours, en cours" },
-      { area: "Vision", before: "Pilote automatique", after: "Une trajectoire choisie à 10 ans" },
-    ],
+    activities: "Au choix l'après-midi : fitness, yoga, pilates, padel, pickleball, football, golf, randonnée ou muay thaï.",
   },
 
   offer: {
-    eyebrow: "Chapitre XI · L'offre",
-    question: "Que vaut une décennie de ta vie ?",
-    calculatorLabel: "Ce que tu gagnes en un an",
-    calculatorDefault: 40000,
-    stuck: {
-      label: "10 ans à repousser le changement",
-      lines: [
-        { value: 3650, text: "jours de plus dans la même vie" },
-        { value: 520, text: "lundis à te dire « cette fois, c'est la bonne »" },
-      ],
-    },
-    lockin: {
-      label: "10 jours / 9 nuits LOCKIN · hors vols",
-      includes: [
-        "10 jours d'immersion encadrée",
-        "Hébergement pendant tout le séjour",
-        "Coaching santé, focus, business et finance",
-        "Masterclass, défis et networking",
-        "Plan de vie à 10 ans, découpé en 90 jours",
-        "Accès à vie à la communauté des membres",
-      ],
-      excluded: "Vols non inclus : tu réserves ton billet, on s'occupe du reste dès ton arrivée.",
-      note: "Paiement en plusieurs fois possible.",
-    },
+    eyebrow: "L'offre",
+    title: "Un seul prix. Tout est prévu sur place.",
+    meta: "10 jours / 9 nuits · 5 → 15 avril 2027 · Koh Samui",
+    includes: [
+      "Hébergement 9 nuits, en chambre partagée",
+      "Petit-déjeuner et déjeuner chaque jour",
+      "Transfert aéroport ↔ hôtel et tous les déplacements",
+      "Masterclass et travail en groupe",
+      "Une activité sportive au choix chaque après-midi",
+      "Une excursion et la soirée de clôture en catamaran",
+      "Entretiens individuels d'entrée et de sortie",
+      "Plan d'action personnalisé et communauté privée",
+      "Assurance voyage",
+    ],
+    excluded: "Non inclus : les vols et les dîners.",
+    payment: "Paiement sécurisé par Stripe : carte, Apple Pay, Google Pay ou 3 à 4 fois avec Klarna.",
+    faqTitle: "Tes questions",
+    faq: [
+      { q: "Puis-je venir seul ?", a: "Oui. Les masterclass, le travail en groupe et les activités de l'après-midi permettent de faire connaissance avec le groupe dès les premiers jours." },
+      { q: "Faut-il être sportif ?", a: "Non. Chaque après-midi, de 15 h à 17 h, tu choisis ton activité. Elles sont ouvertes à tous les niveaux, même grand débutant." },
+      { q: "Comment je viens jusqu'à Koh Samui ?", a: "Tu réserves ton vol jusqu'à l'aéroport de Koh Samui (USM, en général via Bangkok). On s'occupe du reste dès ton arrivée : transfert, hôtel et déplacements." },
+      { q: "Mon entreprise peut-elle payer ?", a: "Oui. Au moment du paiement, indique le nom et le numéro de TVA de ta société : la facture est établie à son nom." },
+      { q: "Et si je dois annuler ?", a: "Un report sur une édition suivante est possible selon les disponibilités. Les conditions détaillées sont dans les CGV ; une assurance annulation est recommandée." },
+    ],
   },
 
   final: {
-    eyebrow: "Épilogue",
+    eyebrow: "Paris → Koh Samui",
     from: { name: "Paris", lat: 48.86, lon: 2.35 },
     destinations: [{ id: "koh-samui", name: "Koh Samui", place: "Koh Samui, Thaïlande", lat: 9.51, lon: 100.01 }],
-    lines: ["Le futur toi existe déjà.", "La seule question est :", "Quand décides-tu de le rencontrer ?"],
-    cta: "JE ME LOCK IN",
+    title: "20 places. Une seule session.",
+    text: "Du 5 au 15 avril 2027. Réserve ta place maintenant : tu reçois ta confirmation et ta facture immédiatement.",
+    contact: "Une question avant de réserver ?",
+    contactCta: "Écris-nous sur WhatsApp",
   },
 } as const;
-
-export type ExperienceItem = (typeof lockin.experiences.items)[number];

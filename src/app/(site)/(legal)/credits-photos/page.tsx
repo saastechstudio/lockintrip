@@ -3,7 +3,7 @@ import { lockin } from "@/content/lockin";
 import { photoCredits } from "@/content/photo-credits";
 
 // Seules les photos encore affichées sur le site sont créditées.
-const used = new Set<string>(lockin.days.list.map((d) => d.image));
+const used = new Set<string>(lockin.place.slides.map((d) => d.image));
 const credits = photoCredits.filter((c) => used.has(c.file));
 
 export const metadata: Metadata = { title: "Crédits photos", alternates: { canonical: "/credits-photos" } };

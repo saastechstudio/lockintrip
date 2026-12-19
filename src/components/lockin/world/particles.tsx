@@ -124,7 +124,8 @@ void main() {
 }
 `;
 
-const shapeColors = lockin.experiences.items.map((x) => new THREE.Color(x.color));
+// Teintes des formes (palette de la marque).
+const shapeColors = ["#f6efe2", "#0f2a1d", "#f9c9a8", "#fff6e8", "#1b4332"].map((c) => new THREE.Color(c));
 const destinations = lockin.final.destinations;
 
 export function Particles({ count }: { count: number }) {

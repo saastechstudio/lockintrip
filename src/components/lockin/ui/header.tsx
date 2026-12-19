@@ -4,22 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { lockin } from "@/content/lockin";
 import { gsap, ScrollTrigger } from "../scroll/gsap";
-import { SoundToggle } from "./sound-toggle";
 
 const chapters: Record<string, string> = {
-  hero: "00 · Prologue",
-  trap: "01 · Le piège",
-  revelation: "02 · La révélation",
-  science: "03 · La science",
-  method: "04 · La méthode",
-  experiences: "05 · Les expériences",
-  place: "06 · Koh Samui",
-  days: "07 · Les 10 jours",
-  network: "08 · Le réseau",
-  movement: "09 · Le mouvement",
-  transformation: "10 · Transformation",
-  offer: "11 · L'offre",
-  final: "12 · La décision",
+  hero: "Koh Samui · 5 → 15 avril 2027",
+  how: "01 · Comment ça marche",
+  why: "02 · Pourquoi ça marche",
+  place: "03 · Le lieu et la journée",
+  offer: "04 · L'offre",
+  final: "05 · Réserver",
 };
 
 export function LockinHeader() {
@@ -47,14 +39,12 @@ export function LockinHeader() {
         LOCKIN<span>●</span>TRIP
       </Link>
       <p className="lk-chapter" aria-live="polite">
-        <span key={chapter}>{chapters[chapter]}</span>
+        <span key={chapter}>{chapters[chapter] ?? chapters.hero}</span>
       </p>
-      <div className="flex items-center gap-2 sm:gap-4">
-        <SoundToggle />
-        <Link href={lockin.bookingHref} className="lk-header-cta" data-cursor="lock">
-          Réserver
-        </Link>
-      </div>
+      <Link href={lockin.bookingHref} className="lk-header-cta" data-cursor="lock">
+        <span className="hidden sm:inline">{lockin.cta}</span>
+        <span className="sm:hidden">Réserver</span>
+      </Link>
     </header>
   );
 }

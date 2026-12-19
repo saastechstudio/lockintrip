@@ -14,10 +14,9 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/lockintrip",
   },
   nav: [
-    { label: "La méthode", href: "/#methode" },
-    { label: "Les expériences", href: "/#experiences" },
-    { label: "Les 10 jours", href: "/#dix-jours" },
-    { label: "Le réseau", href: "/#reseau" },
+    { label: "Comment ça marche", href: "/#programme" },
+    { label: "Pourquoi", href: "/#pourquoi" },
+    { label: "Le lieu", href: "/#koh-samui" },
     { label: "L'offre", href: "/#offre" },
   ],
   legal: [

@@ -39,7 +39,7 @@ function layout(active: number) {
   return x;
 }
 
-/** Chapitre VI : Koh Samui, en carrousel 3D. Glisser, flèches du clavier ou boutons. */
+/** Le lieu et la journée : Koh Samui en carrousel 3D (glisser, flèches, boutons), puis la journée type. */
 export function Place() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -200,6 +200,20 @@ export function Place() {
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
           )}
+        </div>
+
+        {/* La journée type, telle qu'elle se déroule vraiment sur place. */}
+        <div className="lk-day-plan mt-16 md:mt-24">
+          <h3 className="lk-display text-2xl md:text-3xl">{place.dayTitle}</h3>
+          <ol className="lk-day-plan__list mt-6">
+            {place.day.map((d) => (
+              <li key={d.label}>
+                <span className="lk-day-plan__time">{d.time}</span>
+                <span className="lk-day-plan__label">{d.label}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-sm leading-relaxed text-white/65">{place.activities}</p>
         </div>
       </div>
     </section>

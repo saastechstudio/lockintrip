@@ -69,7 +69,8 @@ export function sceneTargets(section: SectionId, p: number, intro: number, mobil
     case "hero":
       T.globe = intro;
       T.scatter = 1 - intro + 0.0001;
-      T.intensity = 0.35 + intro * 0.75;
+      // Discret : le globe habille l'accueil sans gêner la lecture du titre.
+      T.intensity = mobile ? 0.15 + intro * 0.25 : 0.3 + intro * 0.45;
       T.tintAmt = 0.15;
       break;
     case "trap":
@@ -93,6 +94,16 @@ export function sceneTargets(section: SectionId, p: number, intro: number, mobil
       T.tintAmt = 0.3 + burst * 0.3;
       break;
     }
+    case "how":
+      T.scatter = 1;
+      T.intensity = 0.35;
+      T.tintAmt = 0.3;
+      break;
+    case "why":
+      T.galaxy = 1;
+      T.intensity = 0.3;
+      T.tintAmt = 0.3;
+      break;
     case "place":
       // Les photos occupent la scène : une poussière lumineuse, à peine visible.
       T.scatter = 1;
@@ -140,7 +151,7 @@ export function sceneTargets(section: SectionId, p: number, intro: number, mobil
       break;
     case "offer":
       T.scatter = 1;
-      T.intensity = 0.55;
+      T.intensity = 0.3;
       T.tintAmt = 0.4;
       break;
     case "final": {
